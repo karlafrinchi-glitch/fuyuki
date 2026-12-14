@@ -321,6 +321,25 @@ body.adhd .why, body.adhd #s-home .focus{display:none!important}
 .lxk{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin-bottom:2px}
 .lxg{background:rgba(234,242,249,.7);border-radius:12px;padding:10px 12px}
 </style>
+<style>
+.vbtools{display:flex;gap:10px;margin:0 0 12px}.vbtools>*{flex:1;text-align:center;cursor:pointer}
+.vbform textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);margin-bottom:8px}
+.vbdom button.on,#vb-start button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.vbgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-flow:dense;margin:0 0 8px}
+.vbit{position:relative;border-radius:16px;overflow:hidden;background:var(--card,#fff);box-shadow:0 2px 10px rgba(34,50,74,.1);cursor:pointer;min-height:90px}
+.vbit.vbbig{grid-column:span 2}
+.vbit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vbit.txt{display:grid;place-items:center;padding:18px 14px 26px;border-left:5px solid var(--pink)}
+.vbit.txt p{margin:0;font-family:Lora,Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;text-align:center}
+.vbit.vbbig.txt p{font-size:22px}
+.vbtag{position:absolute;left:8px;bottom:6px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);background:rgba(255,255,255,.85);border-radius:99px;padding:2px 8px}
+.vbit.vbsel{outline:3px solid var(--pink);outline-offset:-3px}
+.vbact{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:rgba(34,50,74,.72)}
+.vbact button{flex:1 1 auto;font:inherit;font-size:12px;border:0;border-radius:8px;padding:6px 4px;background:#fff;color:#22324A;cursor:pointer}
+.vbact button:disabled{opacity:.35}
+#vb-prev{display:block;width:62%;margin:12px auto;border-radius:18px;box-shadow:0 6px 24px rgba(34,50,74,.2)}
+#vb-save .btn{text-align:center;text-decoration:none}
+</style>
 <style id="masc">
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap");
 :root,:root[data-palette]{--pink:#1d3f5a!important;--blush:#e1e8ee!important;--ink:#18263a!important;--line:#c5d1dc}
@@ -1153,6 +1172,38 @@ if(!seen) window.openIntro();
     <div id="lx-list"><details class="lxc" id="lx-1" data-t="inquietude"><summary><b class="lxn">1</b><span><b>Frontal</b><small>le front</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Lève les sourcils et plisse le front.</p><p><span class="lxk">Émotions liées</span>Surprise, inquiétude, vigilance : le front se lève quand on reste «&nbsp;sur le qui-vive&nbsp;».</p><p><span class="lxk">Ce que vous remarquez</span>Rides horizontales du front, sensation de bandeau serré, maux de tête en casque.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Posez les doigts à plat au milieu du front et lissez lentement vers les tempes, 5 fois. Laissez les sourcils redescendre.</p></div></details><details class="lxc" id="lx-2" data-t="colere stress fatigue"><summary><b class="lxn">2</b><span><b>Corrugateur du sourcil</b><small>entre les sourcils</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Rapproche et abaisse les sourcils : c'est le froncement.</p><p><span class="lxk">Émotions liées</span>Concentration, contrariété, colère, effort mental. Il travaille aussi beaucoup devant les écrans.</p><p><span class="lxk">Ce que vous remarquez</span>La ride du lion, ces deux plis verticaux entre les sourcils.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Pincez doucement les sourcils entre pouce et index, de l'intérieur vers l'extérieur, 3 passages.</p></div></details><details class="lxc" id="lx-3" data-t="colere degout"><summary><b class="lxn">3</b><span><b>Procérus</b><small>la racine du nez</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Tire la peau entre les sourcils vers le bas.</p><p><span class="lxk">Émotions liées</span>Agacement, rejet, dégoût : le «&nbsp;non&nbsp;» silencieux du visage.</p><p><span class="lxk">Ce que vous remarquez</span>Un pli horizontal à la racine du nez.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Petits cercles à la racine du nez, puis lissez vers le haut jusqu'au front.</p></div></details><details class="lxc" id="lx-4" data-t="fatigue joie"><summary><b class="lxn">4</b><span><b>Orbiculaire de l'œil</b><small>le tour des yeux</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Ferme et plisse les paupières.</p><p><span class="lxk">Émotions liées</span>Le vrai sourire, celui qui plisse les yeux. Mais aussi la fatigue, l'éblouissement et le besoin de se protéger.</p><p><span class="lxk">Ce que vous remarquez</span>Pattes d'oie, paupières lourdes, yeux qui piquent en fin de journée.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Frottez vos paumes, posez-les en coque sur les yeux fermés 30 secondes. Puis lissez l'os sous les sourcils vers les tempes.</p></div></details><details class="lxc" id="lx-5" data-t="stress colere"><summary><b class="lxn">5</b><span><b>Temporal</b><small>les tempes</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Aide à fermer la mâchoire, avec le masséter.</p><p><span class="lxk">Émotions liées</span>Stress, colère contenue, dents serrées sans s'en rendre compte, souvent la nuit.</p><p><span class="lxk">Ce que vous remarquez</span>Tempes sensibles au toucher, maux de tête sur les côtés.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Bouche entrouverte, faites des cercles lents et appuyés sur les tempes, 30 secondes.</p></div></details><details class="lxc" id="lx-6" data-t="stress colere"><summary><b class="lxn">6</b><span><b>Masséter</b><small>l'angle de la mâchoire</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Le muscle qui serre les dents. C'est l'un des plus puissants du corps.</p><p><span class="lxk">Émotions liées</span>Stress, colère retenue, contrôle, «&nbsp;tenir bon&nbsp;». Serrer ou grincer des dents est très lié au stress.</p><p><span class="lxk">Ce que vous remarquez</span>Mâchoire crispée au réveil, dents usées, craquements, visage qui paraît plus carré.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Langue posée derrière les dents du haut, dents écartées. Cercles appuyés sur la mâchoire, 30 secondes de chaque côté.</p></div></details><details class="lxc" id="lx-7" data-t="joie tristesse"><summary><b class="lxn">7</b><span><b>Grand zygomatique</b><small>la pommette</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Tire le coin de la bouche vers le haut et l'extérieur : le sourire.</p><p><span class="lxk">Émotions liées</span>Joie, plaisir, connexion. Quand on est triste ou épuisé, il se met en veille et le visage «&nbsp;tombe&nbsp;».</p><p><span class="lxk">Ce que vous remarquez</span>Un visage qui paraît terne ou fermé, même au repos.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Souriez doucement 10 secondes, puis lissez les pommettes vers les tempes avec le plat des doigts.</p></div></details><details class="lxc" id="lx-8" data-t="degout tristesse"><summary><b class="lxn">8</b><span><b>Releveur de la lèvre supérieure</b><small>entre le nez et la lèvre</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Soulève la lèvre du haut.</p><p><span class="lxk">Émotions liées</span>Dégoût, mépris, tristesse légère.</p><p><span class="lxk">Ce que vous remarquez</span>Le sillon entre le nez et la bouche se creuse.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Lissez des ailes du nez vers les pommettes, en remontant, 5 fois.</p></div></details><details class="lxc" id="lx-9" data-t="degout"><summary><b class="lxn">9</b><span><b>Muscle du nez</b><small>les ailes du nez</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Plisse le nez et pince les narines.</p><p><span class="lxk">Émotions liées</span>Dégoût, rejet, irritation.</p><p><span class="lxk">Ce que vous remarquez</span>Petits plis sur l'arête du nez.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Pressez doucement les ailes du nez, puis relâchez en soufflant par la bouche.</p></div></details><details class="lxc" id="lx-10" data-t="stress colere"><summary><b class="lxn">10</b><span><b>Orbiculaire de la bouche</b><small>le contour des lèvres</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Ferme, pince et avance les lèvres.</p><p><span class="lxk">Émotions liées</span>Retenir ses mots, se contrôler, frustration, «&nbsp;ne pas dire&nbsp;».</p><p><span class="lxk">Ce que vous remarquez</span>Lèvres pincées, petites rides verticales au-dessus de la lèvre.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Soufflez lèvres relâchées pour les faire vibrer, comme un cheval, 10 secondes. Puis pincez doucement le contour des lèvres.</p></div></details><details class="lxc" id="lx-11" data-t="tristesse"><summary><b class="lxn">11</b><span><b>Abaisseur de l'angle de la bouche</b><small>les coins de la bouche</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Tire les coins de la bouche vers le bas.</p><p><span class="lxk">Émotions liées</span>Tristesse, déception, découragement.</p><p><span class="lxk">Ce que vous remarquez</span>Coins de la bouche qui tombent, plis d'amertume.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Placez les doigts sous les coins de la bouche et lissez vers les oreilles, en remontant légèrement.</p></div></details><details class="lxc" id="lx-12" data-t="tristesse stress"><summary><b class="lxn">12</b><span><b>Mentonnier</b><small>le menton</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Remonte le menton et pousse la lèvre du bas vers l'avant : la moue.</p><p><span class="lxk">Émotions liées</span>Retenir ses larmes, douter, bouder, se retenir.</p><p><span class="lxk">Ce que vous remarquez</span>Menton qui se plisse en «&nbsp;peau d'orange&nbsp;», fossette tendue.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Malaxez doucement le menton entre pouce et index, puis lissez vers la mâchoire.</p></div></details><details class="lxc" id="lx-13" data-t="stress"><summary><b class="lxn">13</b><span><b>Buccinateur</b><small>les joues</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Garde l'air dans les joues et aide à mâcher.</p><p><span class="lxk">Émotions liées</span>Tension qui accompagne la mâchoire serrée. Mordiller l'intérieur des joues est souvent un geste d'anxiété.</p><p><span class="lxk">Ce que vous remarquez</span>Joues tendues, marques de morsure à l'intérieur des joues.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Gonflez les joues d'air 5 secondes, faites passer l'air d'un côté à l'autre, puis relâchez.</p></div></details><details class="lxc" id="lx-14" data-t="peur"><summary><b class="lxn">14</b><span><b>Risorius</b><small>les côtés de la bouche</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Étire les coins de la bouche vers les côtés.</p><p><span class="lxk">Émotions liées</span>Peur, gêne, sourire forcé ou de politesse.</p><p><span class="lxk">Ce que vous remarquez</span>Un sourire crispé, qui ne monte pas jusqu'aux yeux.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Relâchez la bouche, laissez la mâchoire pendre une seconde, puis respirez lentement.</p></div></details><details class="lxc" id="lx-15" data-t="peur stress"><summary><b class="lxn">15</b><span><b>Platysma</b><small>le cou</small></span></summary><div class="lxb"><p><span class="lxk">Ce qu'il fait</span>Tend la peau du cou et abaisse la mâchoire.</p><p><span class="lxk">Émotions liées</span>Peur, sursaut, effort, stress aigu.</p><p><span class="lxk">Ce que vous remarquez</span>Cordes du cou visibles, cou tendu, épaules qui remontent.</p><p class="lxg"><span class="lxk">Pour le relâcher</span>Regardez vers le plafond, avancez la lèvre du bas, tenez 10 secondes. Recommencez 3 fois en douceur.</p></div></details></div>
     <div class="card"><p class="small" style="margin:0">Ces liens viennent de l'étude scientifique des expressions du visage (le système FACS de Paul Ekman), qui décrit quels muscles bougent pour chaque émotion. Une tension n'a pas toujours une cause émotionnelle : une douleur de mâchoire qui dure, des maux de tête fréquents ou un visage qui se fige doivent être montrés à un médecin ou un dentiste.</p></div>
   </section>
+  <section class="screen" id="s-vb">
+    <button class="backbtn" type="button" id="vb-back" aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
+    <div class="k" style="font-size:13px;font-weight:600;color:var(--pink);letter-spacing:.2em;margin-top:6px">夢 · VISION BOARD</div>
+    <h2 class="sub-h">Mon tableau de vision</h2>
+    <p style="margin:0 0 12px">Rassemblez les images et les phrases de la vie que vous voulez vivre. Regardez-le chaque matin, et faites-en votre fond d'écran pour le croiser cent fois par jour.</p>
+    <div class="vbtools">
+      <label class="btn" for="vb-file" style="margin:0">＋ Photos</label>
+      <input type="file" id="vb-file" accept="image/*" multiple hidden>
+      <button type="button" class="btn alt" id="vb-addtxt" style="margin:0">＋ Une phrase</button>
+    </div>
+    <form class="card vbform" id="vb-form" hidden>
+      <h3 style="margin:0 0 8px" id="vb-form-h">Une phrase pour mon tableau</h3>
+      <textarea id="vb-txt" rows="3" maxlength="140" placeholder="Au présent, comme si c'était déjà là : « Je vis près de la mer »"></textarea>
+      <div class="tchips vbdom" id="vb-dom"></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn alt" id="vb-cancel">Annuler</button><button type="submit" class="btn">Ajouter</button></div>
+    </form>
+    <div id="vb-empty" class="card">
+      <h3 style="margin:0 0 6px">Par où commencer ?</h3>
+      <p class="small" style="margin:0 0 10px">Choisissez un domaine pour ajouter une première phrase. Ensuite, ajoutez des photos qui vous donnent cette sensation : un lieu, une tenue, une maison, un sourire. Une capture d'écran Pinterest fonctionne très bien.</p>
+      <div class="tchips" id="vb-start"></div>
+    </div>
+    <div class="vbgrid" id="vb-grid"></div>
+    <p class="small" id="vb-tip" style="text-align:center;margin:6px 0 12px" hidden>Touchez une case pour l'agrandir, la déplacer ou la retirer.</p>
+    <div class="card" id="vb-out" hidden>
+      <h3 style="margin:0 0 6px">En fond d'écran</h3>
+      <p class="small" style="margin:0 0 10px">Créez une image de votre tableau au format du téléphone, puis enregistrez-la et choisissez-la comme fond d'écran.</p>
+      <button type="button" class="btn" id="vb-export">Créer mon fond d'écran</button>
+      <img id="vb-prev" alt="Aperçu du fond d'écran" hidden>
+      <div class="row" id="vb-save" hidden><a class="btn" id="vb-dl" download="mon-vision-board.png">Enregistrer l'image</a><button type="button" class="btn alt" id="vb-share">Partager</button></div>
+    </div>
+    <p class="small" style="text-align:center">Vos photos restent uniquement sur ce téléphone.</p>
+  </section>
   <section class="screen" id="s-medit">
     <button class="backbtn" type="button" data-back aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
     <div class="k" style="font-size:13px;font-weight:600;color:var(--pink);letter-spacing:.2em;margin-top:6px">瞑 · MÉDITATION</div>
@@ -1177,6 +1228,7 @@ if(!seen) window.openIntro();
         <p class="small">La manifestation n'est pas de la magie. Écrire au présent ce que l'on veut rend l'objectif plus clair et oriente l'attention vers les occasions qui s'y rapportent. Ce qui fait la vraie différence, c'est de terminer par une action concrète.</p>
       </details>
       <div id="wra-list"></div>
+      <button type="button" class="btn" id="go-vb" style="margin-top:12px">🖼 Mon vision board</button>
     </div>
     <div class="card"><h3 style="margin:0 0 4px">Écriture libre</h3><p class="small" style="margin:0 0 10px">Écrire sans s'arrêter, sans se relire, pour vider la tête. Une question pour démarrer, la fréquence en fond, et vos pages restent sur votre téléphone.</p>
       <div class="rctrl" style="margin:0"><select id="wr-min" aria-label="Durée"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option></select><button class="btn" type="button" id="wr-go" style="width:auto;margin:0">Écrire</button></div>
@@ -2469,6 +2521,91 @@ document.querySelectorAll("#lx-list .lxc").forEach(c=>c.addEventListener("toggle
   window.addEventListener("beforeinstallprompt", e=>{ try{ e.userChoice && e.userChoice.then(c=>{ if(c && c.outcome==="accepted") mark(); }); }catch(_){} });
   paint(); document.addEventListener("visibilitychange", paint);
 })();
+
+// ---------- vision board ----------
+const VBK="fuyuki-vb", VBDOM=[["corps","Corps et santé"],["amour","Amour"],["argent","Travail et argent"],["maison","Maison"],["amis","Entourage"],["moi","Moi intérieur"]];
+let VB=[], VBSEL=null, VBDOMSEL="moi", VBEDIT=null;
+function vbLoad(){ try{ VB=JSON.parse(localStorage.getItem(VBK)||"[]"); }catch(e){ VB=[]; } }
+function vbSave(){ try{ localStorage.setItem(VBK, JSON.stringify(VB)); }catch(e){} }
+function vbDB(){ return new Promise((ok,ko)=>{ const r=indexedDB.open("fuyuki-vb",1); r.onupgradeneeded=()=>r.result.createObjectStore("img"); r.onsuccess=()=>ok(r.result); r.onerror=()=>ko(r.error); }); }
+async function vbPut(id,data){ const db=await vbDB(); return new Promise((ok,ko)=>{ const t=db.transaction("img","readwrite"); t.objectStore("img").put(data,id); t.oncomplete=ok; t.onerror=()=>ko(t.error); }); }
+async function vbGet(id){ const db=await vbDB(); return new Promise(ok=>{ const r=db.transaction("img").objectStore("img").get(id); r.onsuccess=()=>ok(r.result||null); r.onerror=()=>ok(null); }); }
+async function vbDel(id){ try{ const db=await vbDB(); db.transaction("img","readwrite").objectStore("img").delete(id); }catch(e){} }
+const VBURL={};
+async function vbSrc(id){ if(VBURL[id]) return VBURL[id]; const d=await vbGet(id); if(d) VBURL[id]=d; return d; }
+function vbShrink(file){ return new Promise((ok,ko)=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const m=1000, k=Math.min(1,m/Math.max(im.width,im.height)); const c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); ok({d:c.toDataURL("image/jpeg",.84), r:c.height/c.width}); }; im.onerror=ko; im.src=fr.result; }; fr.onerror=ko; fr.readAsDataURL(file); }); }
+function vbDomName(k){ const d=VBDOM.find(x=>x[0]===k); return d?d[1]:""; }
+function vbChips(el,sel){ el.innerHTML=VBDOM.map(([k,n])=>`<button type="button" data-d="${k}" class="${k===sel?"on":""}">${n}</button>`).join(""); }
+async function paintVB(){
+  const g=$("vb-grid"); $("vb-empty").hidden=VB.length>0; $("vb-out").hidden=VB.length===0; $("vb-tip").hidden=VB.length===0;
+  vbChips($("vb-start"), null);
+  g.innerHTML=VB.map((it,i)=>`<div class="vbit ${it.t} ${it.big?"vbbig":""} ${VBSEL===it.id?"vbsel":""}" data-id="${it.id}" style="${it.t==="img"?"aspect-ratio:"+(it.big?"1/1":"1/"+Math.min(1.6,Math.max(.7,it.r||1)).toFixed(2)):""}">
+     ${it.t==="img"?`<img alt="" data-img="${it.id}">`:`<p>${it.x.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</p>`}
+     ${it.d?`<span class="vbtag">${vbDomName(it.d)}</span>`:""}
+     ${VBSEL===it.id?`<div class="vbact"><button type="button" data-a="big">${it.big?"Réduire":"Agrandir"}</button><button type="button" data-a="up" ${i===0?"disabled":""}>◀</button><button type="button" data-a="down" ${i===VB.length-1?"disabled":""}>▶</button>${it.t==="txt"?'<button type="button" data-a="edit">Modifier</button>':""}<button type="button" data-a="del">Retirer</button></div>`:""}
+   </div>`).join("");
+  for(const im of g.querySelectorAll("img[data-img]")){ const d=await vbSrc(im.dataset.img); if(d) im.src=d; }
+}
+function vbForm(open,it){ VBEDIT=it||null; $("vb-form").hidden=!open; if(open){ $("vb-txt").value=it?it.x:""; VBDOMSEL=it?it.d:(VBDOMSEL||"moi"); vbChips($("vb-dom"),VBDOMSEL); $("vb-form-h").textContent=it?"Modifier ma phrase":"Une phrase pour mon tableau"; setTimeout(()=>$("vb-txt").focus(),100); } }
+$("go-vb").addEventListener("click",()=>{ brPrev=document.querySelector(".screen.on")?.id||"s-choose"; vbLoad(); VBSEL=null; vbForm(false); $("vb-prev").hidden=true; $("vb-save").hidden=true; paintVB(); show("s-vb"); window.scrollTo(0,0); });
+$("vb-back").addEventListener("click",()=>show(brPrev||"s-choose"));
+$("vb-addtxt").addEventListener("click",()=>{ VBDOMSEL="moi"; vbForm(true); });
+$("vb-cancel").addEventListener("click",()=>vbForm(false));
+$("vb-dom").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; VBDOMSEL=b.dataset.d; vbChips($("vb-dom"),VBDOMSEL); });
+$("vb-start").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; VBDOMSEL=b.dataset.d; vbForm(true); });
+$("vb-form").addEventListener("submit",e=>{ e.preventDefault(); const x=$("vb-txt").value.trim(); if(!x) return;
+  if(VBEDIT){ VBEDIT.x=x; VBEDIT.d=VBDOMSEL; } else VB.push({id:"t"+Date.now(), t:"txt", x, d:VBDOMSEL});
+  vbSave(); vbForm(false); paintVB(); });
+$("vb-file").addEventListener("change",async e=>{
+  const files=[...e.target.files]; e.target.value="";
+  for(const fl of files){ try{ const {d,r}=await vbShrink(fl); const id="i"+Date.now()+Math.random().toString(36).slice(2,6); await vbPut(id,d); VBURL[id]=d; VB.push({id, t:"img", r}); }catch(err){ alert("Cette image n'a pas pu être ajoutée."); } }
+  vbSave(); paintVB(); });
+$("vb-grid").addEventListener("click",e=>{
+  const a=e.target.closest("[data-a]"), it=e.target.closest(".vbit"); if(!it) return; const i=VB.findIndex(x=>x.id===it.dataset.id); if(i<0) return;
+  if(a){ const k=a.dataset.a, o=VB[i];
+    if(k==="big") o.big=!o.big;
+    else if(k==="up" && i>0) [VB[i-1],VB[i]]=[VB[i],VB[i-1]];
+    else if(k==="down" && i<VB.length-1) [VB[i+1],VB[i]]=[VB[i],VB[i+1]];
+    else if(k==="edit"){ vbForm(true,o); return; }
+    else if(k==="del"){ if(!confirm("Retirer cette case du tableau ?")) return; VB.splice(i,1); if(o.t==="img"){ vbDel(o.id); delete VBURL[o.id]; } VBSEL=null; }
+    vbSave(); paintVB(); return; }
+  VBSEL = VBSEL===VB[i].id ? null : VB[i].id; paintVB(); });
+function vbWrap(c,txt,maxW){ const w=txt.split(/\s+/), L=[]; let l=""; for(const x of w){ const t=l?l+" "+x:x; if(c.measureText(t).width>maxW && l){ L.push(l); l=x; } else l=t; } if(l) L.push(l); return L; }
+async function vbExport(){
+  try{ await document.fonts.ready; }catch(e){}
+  const W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const cs=getComputedStyle(document.documentElement), pink=(cs.getPropertyValue("--pink")||"#2f5d7c").trim()||"#2f5d7c", ink=(cs.getPropertyValue("--ink")||"#22324A").trim()||"#22324A";
+  const bg=x.createLinearGradient(0,0,0,H); bg.addColorStop(0,"#EAF2F9"); bg.addColorStop(1,"#FBF7F8"); x.fillStyle=bg; x.fillRect(0,0,W,H);
+  x.fillStyle=pink; x.textAlign="center"; x.font="600 30px Montserrat, Arial, sans-serif"; x.fillText("夢  ·  MA VISION", W/2, 250);
+  x.fillStyle=ink; x.font="italic 500 76px Lora, Georgia, serif"; x.fillText("La vie que je crée", W/2, 345);
+  // mise en page en colonnes
+  const top=420, bottom=H-140, gap=22;
+  const items=[]; for(const it of VB){ if(it.t==="img"){ const d=await vbSrc(it.id); if(!d) continue; const im=new Image(); await new Promise(r=>{ im.onload=r; im.onerror=r; im.src=d; }); items.push({it,im}); } else items.push({it}); }
+  const layout=(cols)=>{ const cw=(W-120-gap*(cols-1))/cols, hs=new Array(cols).fill(0), pos=[];
+    x.font="italic 500 "+Math.round(cw/9)+"px Lora, Georgia, serif";
+    for(const o of items){ let h; if(o.im){ h=cw*(o.it.big?1:(o.im.naturalHeight/o.im.naturalWidth||1)); h=Math.min(h,cw*1.5); } else { const L=vbWrap(x,o.it.x,cw-50); h=L.length*cw/7+70; o.L=L; }
+      const k=hs.indexOf(Math.min(...hs)); pos.push({o, col:k, y:hs[k], w:cw, h}); hs[k]+=h+gap; }
+    return {pos, cw, tot:Math.max(...hs)-gap}; };
+  let best=layout(2); if(best.tot>bottom-top) { const l3=layout(3); if(l3.tot<best.tot) best=l3; }
+  const sc=Math.min(1,(bottom-top)/best.tot), ox=(W-(W-120)*sc)/2;
+  x.save(); x.translate(ox, top); x.scale(sc,sc);
+  for(const p of best.pos){ const px=p.col*(p.w+gap), py=p.y, r=26;
+    x.save(); x.beginPath(); x.roundRect(px,py,p.w,p.h,r); x.clip();
+    if(p.o.im){ const im=p.o.im, s=Math.max(p.w/im.naturalWidth,p.h/im.naturalHeight), dw=im.naturalWidth*s, dh=im.naturalHeight*s; x.drawImage(im,px+(p.w-dw)/2,py+(p.h-dh)/2,dw,dh); }
+    else { x.fillStyle="#ffffff"; x.fillRect(px,py,p.w,p.h); x.fillStyle=pink; x.fillRect(px,py,10,p.h); x.fillStyle=ink; x.textAlign="center"; x.font="italic 500 "+Math.round(p.w/9)+"px Lora, Georgia, serif"; const lh=p.w/7; p.o.L.forEach((l,i)=>x.fillText(l, px+p.w/2+5, py+35+lh*(i+.78))); }
+    x.restore(); }
+  x.restore();
+  x.fillStyle=pink; x.textAlign="center"; x.font="500 26px Montserrat, Arial, sans-serif"; x.fillText(document.title.split(/[·,]/)[0].trim(), W/2, H-70);
+  return c;
+}
+$("vb-export").addEventListener("click",async()=>{
+  $("vb-export").disabled=true; $("vb-export").textContent="Création…";
+  try{ const c=await vbExport(); const u=c.toDataURL("image/png"); $("vb-prev").src=u; $("vb-prev").hidden=false; $("vb-dl").href=u; $("vb-save").hidden=false;
+    $("vb-share").hidden=!(navigator.canShare); $("vb-share").onclick=async()=>{ try{ const b=await (await fetch(u)).blob(); const fl=new File([b],"mon-vision-board.png",{type:"image/png"}); if(navigator.canShare({files:[fl]})) await navigator.share({files:[fl], title:"Mon vision board"}); }catch(e){} };
+    $("vb-prev").scrollIntoView({behavior:"smooth",block:"center"}); }
+  catch(e){ alert("L'image n'a pas pu être créée."); }
+  $("vb-export").disabled=false; $("vb-export").textContent="Créer mon fond d'écran";
+});
 // ---------- enchaînements matin / soir ----------
 let CH=null, CW = new Date().getHours()<14 ? "matin" : "soir";
 function brDur(ex){ return ex.min ? ex.min*60 : ex.ph.reduce((a,p)=>a+p[1],0)*ex.cycles; }
