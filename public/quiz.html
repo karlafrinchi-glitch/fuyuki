@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fuyuki">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EAF2F9">
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+<title>Quiz de peau Fuyuki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dcebf6,#13202e);--card:light-dark(#ffffffd9,#1d2c3dd9);--ink:light-dark(#22324a,#e8eef6);--soft:light-dark(#4a5d73,#b3c2d3);--pink:light-dark(#2f5d7c,#8fb8d6);--blush:light-dark(#fbe3ea,#3a2734);--line:light-dark(#b9c9da,#34485e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg),light-dark(#f7f9fd,#0f1a26));background-attachment:fixed;color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{document.documentElement.dataset.theme="light";document.documentElement.dataset.palette=localStorage.getItem("fuyuki-palette")||"blanc";}catch(e){document.documentElement.dataset.palette="blanc"}</script>
+</head>
+<body>
+<style>
+.backapp{position:absolute;left:16px;top:14px;font-size:14px;color:var(--soft);text-decoration:none;padding:10px 4px}.backapp:hover{color:var(--ink)}
+header{position:relative;padding-top:52px!important;padding:28px max(5vw,16px) 8px;text-align:center}
+.brand{font-size:14px;color:var(--soft);letter-spacing:.2em}
+header h1{font-size:clamp(34px,6vw,50px);margin-top:14px;font-style:italic}
+header p{color:var(--soft);max-width:34em;margin:10px auto 0}
+.branch{position:absolute;right:0;top:0;width:min(42vw,260px);pointer-events:none}
+@media(max-width:600px){.branch{opacity:.55}}
+</style>
+<header><a href="./" class="backapp">← Retour à l'appli</a>
+  <svg class="branch" viewBox="0 0 260 150" aria-hidden="true">
+    <path d="M270 18 C220 24 180 44 140 48 M205 32 C195 60 180 78 160 92 M150 47 C135 30 118 22 96 20" stroke="#7a6b72" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#dbe7f0" stroke="#8aa9c0" stroke-width="1">
+      <g transform="translate(140 48)"><circle r="9" cx="0" cy="-9"/><circle r="9" cx="8.6" cy="-2.8"/><circle r="9" cx="5.3" cy="7.3"/><circle r="9" cx="-5.3" cy="7.3"/><circle r="9" cx="-8.6" cy="-2.8"/></g>
+      <g transform="translate(96 20) scale(.8)"><circle r="9" cx="0" cy="-9"/><circle r="9" cx="8.6" cy="-2.8"/><circle r="9" cx="5.3" cy="7.3"/><circle r="9" cx="-5.3" cy="7.3"/><circle r="9" cx="-8.6" cy="-2.8"/></g>
+      <g transform="translate(160 92) scale(.9)"><circle r="9" cx="0" cy="-9"/><circle r="9" cx="8.6" cy="-2.8"/><circle r="9" cx="5.3" cy="7.3"/><circle r="9" cx="-5.3" cy="7.3"/><circle r="9" cx="-8.6" cy="-2.8"/></g>
+      <g transform="translate(212 28) scale(.7)"><circle r="9" cx="0" cy="-9"/><circle r="9" cx="8.6" cy="-2.8"/><circle r="9" cx="5.3" cy="7.3"/><circle r="9" cx="-5.3" cy="7.3"/><circle r="9" cx="-8.6" cy="-2.8"/></g>
+    </g>
+    <g fill="#2f5d7c"><circle cx="140" cy="48" r="3"/><circle cx="96" cy="20" r="2.5"/><circle cx="160" cy="92" r="2.7"/><circle cx="212" cy="28" r="2.2"/></g>
+  </svg>
+  <div class="brand">FUYUKI</div>
+  <h1>Quel est votre rituel de peau ?</h1>
+  <p>8 questions pour connaître votre type de peau, comprendre pourquoi elle réagit ainsi, et recevoir votre rituel matin et soir.</p>
+</header>
+
+<style>
+main{padding:20px max(5vw,16px) 48px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 50px -30px #2e405766;backdrop-filter:blur(6px)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--pink);transition:width .4s}
+.step{color:var(--soft);font-size:14px;margin-bottom:6px}
+.q h2{font-size:clamp(24px,4vw,32px);margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;padding:14px 18px;min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:16px;transition:border-color .2s,background .2s}
+.opt:hover,.opt:focus-visible{border-color:var(--pink);background:var(--blush);outline:none}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.ghost{background:none;border:0;color:var(--soft);cursor:pointer;padding:10px 4px;min-height:44px;font-size:15px}
+.ghost:disabled{visibility:hidden}
+</style>
+<main>
+  <section class="card" id="quiz" aria-live="polite">
+    <div class="bar"><i id="prog" style="width:0"></i></div>
+    <div class="step" id="step"></div>
+    <div class="q"><h2 id="qtext"></h2><div class="opts" id="opts"></div></div>
+    <div class="nav"><button class="ghost" id="back" type="button">← Question précédente</button><span></span></div>
+  </section>
+
+<style>
+#result{display:none}
+.res-top{text-align:center}
+.res-top .kick{color:var(--soft);font-size:14px}
+.res-top h2{font-size:clamp(34px,6vw,48px);font-style:italic;margin:8px 0 12px;color:var(--pink)}
+.res-top p{max-width:36em;margin:0 auto}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.tags span{background:var(--blush);border-radius:99px;padding:6px 14px;font-size:14px}
+.block{margin-top:26px}
+.block h3{font-size:24px;margin-bottom:10px}
+.rit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.rit div{border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.rit h4{margin:0 0 8px;font:600 15px Montserrat,sans-serif;color:var(--pink)}
+.rit ol{margin:0;padding-left:20px}
+.rit li{margin:4px 0}
+.act{display:grid;gap:10px}
+.act div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.act b{font-weight:600}
+.avoid{display:flex;flex-wrap:wrap;gap:8px}
+.avoid span{border:1px dashed var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.prods div{background:var(--blush);border-radius:18px;padding:14px 16px}
+.prods small{display:block;color:var(--soft);font-size:13px}
+.prods a{display:inline-block;margin-top:8px;color:var(--pink);font-weight:600}
+.note{font-size:14px;color:var(--soft);margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.btn{border:0;border-radius:99px;padding:14px 24px;min-height:48px;background:var(--pink);color:#fff;font-weight:600;cursor:pointer;font-size:16px}
+.btn.alt{background:transparent;border:1.5px solid var(--pink);color:var(--pink)}
+@media(max-width:600px){.act div{grid-template-columns:1fr;gap:2px}}
+</style>
+  <section class="card" id="result" aria-live="polite">
+    <div class="res-top">
+      <div class="kick">Votre type de peau</div>
+      <h2 id="rname"></h2>
+      <p id="rwhy"></p>
+      <div class="tags" id="rtags"></div>
+    </div>
+    <div class="block"><h3>Votre rituel</h3><div class="rit" id="rrit"></div></div>
+    <div class="block"><h3>Vos actifs</h3><div class="act" id="ract"></div></div>
+    <div class="block"><h3>À éviter</h3><div class="avoid" id="ravoid"></div></div>
+    <div class="block"><h3>Votre sélection</h3><div class="prods" id="rprod"></div></div>
+    <div class="block"><h3>Avec le rituel Fuyuki</h3><p>Massez votre visage avec votre sérum ou quelques gouttes d'huile, le soir, juste avant la crème. Le massage du rituel Fuyuki aide les produits à s'étaler et transforme votre routine en un vrai moment pour vous.</p></div>
+    <div class="actions"><button class="btn" id="copy" type="button">Copier mon rituel</button><button class="btn alt" id="again" type="button">Refaire le quiz</button></div>
+    <p class="note">Ce quiz donne des conseils de beauté, pas un diagnostic médical. En cas d'acné importante, d'eczéma, de rosacée, de démangeaisons ou de rougeurs qui durent, demandez l'avis d'un dermatologue. Testez chaque nouveau produit sur une petite zone avant de l'utiliser sur tout le visage. Certains liens de la sélection sont des liens d'affiliation : Fuyuki touche une commission si vous achetez, sans surcoût pour vous.</p>
+  </section>
+</main>
+
+<script>
+{
+const Q=[
+ {q:"Deux heures après vous être lavé le visage, sans rien appliquer, votre peau…",o:[["Tiraille, elle est rêche par endroits",{dry:3}],["Est confortable, ni sèche ni brillante",{norm:2}],["Brille sur le front et le nez, pas sur les joues",{oil:2,mix:2}],["Brille un peu partout",{oil:3}]]},
+ {q:"En fin de journée, votre front et votre nez sont…",o:[["Mats, voire secs",{dry:2}],["Légèrement brillants",{norm:1,mix:1}],["Très brillants",{oil:2,mix:1}]]},
+ {q:"Vos pores sont…",o:[["Presque invisibles",{dry:1,norm:1}],["Visibles surtout sur le nez",{mix:2}],["Visibles sur le nez et les joues",{oil:2}]]},
+ {q:"Quand vous testez un nouveau produit, ou par grand froid, votre peau…",o:[["Rougit, chauffe ou picote souvent",{sens:3}],["Réagit de temps en temps",{sens:1}],["Ne réagit presque jamais",{}]]},
+ {q:"Les petites imperfections (boutons, points noirs) apparaissent…",o:[["Rarement",{dry:1,norm:1}],["Parfois, surtout sur le front, le nez ou le menton",{mix:2}],["Souvent, un peu partout",{oil:2}]]},
+ {q:"Il vous arrive de sentir votre peau tirer, même si elle brille…",o:[["Souvent",{dehy:2}],["Parfois",{dehy:1}],["Jamais",{}]]},
+ {q:"Votre teint, le plus souvent, est…",o:[["Terne, un peu fatigué",{dull:1}],["Plutôt lumineux",{}],["Inégal, avec des rougeurs",{sens:1,red:1}]]},
+ {q:"Votre priorité pour votre peau ?",o:[["Plus de confort et d'hydratation",{goal:"hyd"}],["Plus d'éclat",{goal:"glow"}],["Moins de brillance et des pores plus discrets",{goal:"pores"}],["Apaiser les rougeurs",{goal:"calm"}],["Une peau plus ferme, moins de ridules",{goal:"firm"}]]}
+];
+
+const TYPES={
+ dry:{name:"Peau sèche",why:"Votre peau fabrique peu de sébum, ce film léger qui la protège naturellement. Elle retient donc moins bien l'eau et se sent vite inconfortable, surtout en hiver. Elle a besoin de douceur et de nutrition.",
+  am:["Rincer à l'eau tiède, ou un nettoyant crème très doux","Toner hydratant, tapoté sur peau encore humide","Sérum à l'acide hyaluronique","Crème riche","Protection solaire SPF 30 minimum"],
+  pm:["Démaquillage à l'huile ou au baume","Nettoyant crème doux","Toner hydratant","Quelques gouttes d'huile de camélia, avec le massage Fuyuki","Crème nourrissante aux céramides"],
+  act:[["Céramides","Reconstruisent la barrière de la peau"],["Acide hyaluronique","Retient l'eau dans la peau"],["Huile de camélia","Nourrit sans alourdir, le grand classique japonais"],["Squalane","Adoucit et assouplit"]],
+  avoid:["Alcool dénaturé","Nettoyants moussants décapants","Gommages à grains","Eau très chaude"],
+  prod:["Baume démaquillant","Nettoyant crème","Toner hydratant","Sérum acide hyaluronique","Crème aux céramides","Huile de camélia","SPF 50 hydratant"]},
+ norm:{name:"Peau normale",why:"Votre peau est bien équilibrée : ni trop sèche, ni trop grasse. L'objectif est de la garder ainsi, avec une routine simple, régulière et une protection solaire chaque jour.",
+  am:["Nettoyant doux ou eau micellaire","Toner hydratant","Sérum léger selon votre envie","Crème légère","Protection solaire SPF 30 minimum"],
+  pm:["Démaquillage à l'huile si maquillage","Nettoyant doux","Toner","Sérum + massage Fuyuki","Crème légère"],
+  act:[["Acide hyaluronique","Garde la peau hydratée"],["Niacinamide","Uniformise et renforce"],["Eau de riz","Donne de l'éclat au teint"],["Thé vert","Antioxydant protecteur"]],
+  avoid:["Trop de produits actifs en même temps","Gommages à grains","Oublier la protection solaire"],
+  prod:["Huile démaquillante","Nettoyant doux","Toner à l'eau de riz","Sérum niacinamide","Crème légère","SPF 50 léger"]},
+ mix:{name:"Peau mixte",why:"Votre zone T (front, nez, menton) produit plus de sébum que vos joues. Vous avez donc deux peaux en une : il faut équilibrer la zone T sans dessécher le reste du visage.",
+  am:["Nettoyant gel doux","Toner sans alcool","Sérum niacinamide","Gel-crème léger","Protection solaire fluide SPF 30 minimum"],
+  pm:["Huile démaquillante (double nettoyage)","Nettoyant gel doux","Toner","Sérum + massage Fuyuki","Gel-crème, un peu plus de crème sur les joues si besoin"],
+  act:[["Niacinamide","Régule la brillance et resserre visuellement les pores"],["Acide hyaluronique","Hydrate sans graisser"],["Thé vert","Apaise et protège"],["BHA doux (acide salicylique)","1 à 2 soirs par semaine sur la zone T"]],
+  avoid:["Alcool dénaturé","Crèmes très riches sur la zone T","Gommages à grains","Décaper la peau pour la matifier"],
+  prod:["Huile démaquillante","Nettoyant gel","Toner sans alcool","Sérum niacinamide","Gel-crème","SPF fluide"]},
+ oil:{name:"Peau grasse",why:"Votre peau produit beaucoup de sébum : elle brille vite et les pores se voient davantage. Bonne nouvelle, elle marque souvent moins vite. Le piège serait de la décaper, car elle produirait encore plus de sébum pour se protéger.",
+  am:["Nettoyant gel doux","Toner sans alcool","Sérum niacinamide","Gel hydratant léger","Protection solaire fluide ou matifiante"],
+  pm:["Huile démaquillante (elle retire le sébum sans dessécher)","Nettoyant gel doux","Toner","Sérum + massage Fuyuki","Gel hydratant"],
+  act:[["Niacinamide","Régule le sébum et affine le grain de peau"],["BHA doux (acide salicylique)","Désencombre les pores, 2 à 3 soirs par semaine"],["Thé vert","Apaise la peau"],["Acide hyaluronique","Hydrate sans graisser"]],
+  avoid:["Nettoyants trop décapants","Alcool dénaturé","Huiles lourdes (coco, karité)","Sauter l'hydratation"],
+  prod:["Huile démaquillante légère","Nettoyant gel","Toner sans alcool","Sérum niacinamide","Lotion BHA douce","Gel hydratant","SPF matifiant"]},
+ sens:{name:"Peau sensible",why:"Votre peau réagit facilement : rougeurs, picotements, échauffements. Sa barrière protectrice est souvent fragilisée et laisse passer les irritants. Moins de produits, des formules courtes et apaisantes : c'est la clé.",
+  am:["Rincer à l'eau tiède ou eau micellaire sans parfum","Toner apaisant sans alcool","Sérum à la centella","Crème réparatrice","Protection solaire minérale SPF 30 minimum"],
+  pm:["Démaquillant doux sans parfum","Nettoyant crème","Sérum centella + massage Fuyuki très doux","Crème réparatrice aux céramides"],
+  act:[["Centella asiatica","L'actif coréen phare pour apaiser"],["Panthénol","Calme et répare"],["Céramides","Renforcent la barrière de la peau"],["Huile de camélia","Douce et nourrissante, à tester d'abord"]],
+  avoid:["Parfums","Alcool dénaturé","Huiles essentielles","Gommages et acides forts","Changer souvent de produits"],
+  prod:["Eau micellaire sans parfum","Nettoyant crème","Toner apaisant","Sérum centella","Crème réparatrice","SPF minéral"]}
+};
+
+const GOALS={hyd:["Votre priorité : le confort","Ajoutez un masque hydratant 1 à 2 fois par semaine."],
+ glow:["Votre priorité : l'éclat","Ajoutez un sérum à la vitamine C douce le matin, ou un toner à l'eau de riz."],
+ pores:["Votre priorité : les pores","Misez sur la niacinamide tous les jours et le double nettoyage le soir."],
+ calm:["Votre priorité : apaiser","Simplifiez au maximum et misez sur la centella et le panthénol."],
+ firm:["Votre priorité : la fermeté","Ajoutez des peptides le matin, et un rétinoïde doux le soir 2 fois par semaine (pas pendant la grossesse ni l'allaitement)."]};
+
+// liens d'affiliation : remplir l'URL de chaque produit quand le partenaire est choisi
+const LINKS={"Baume démaquillant": "https://www.notino.fr/banila-co/clean-it-zero-original-baume-demaquillant-et-purifiant/", "Huile démaquillante": "https://www.notino.fr/banila-co/clean-it-zero-pore-clarifying-baume-demaquillant-et-purifiant-anti-pores-dilates/p-16274727/", "Huile démaquillante légère": "https://www.notino.fr/banila-co/clean-it-zero-pore-clarifying-baume-demaquillant-et-purifiant-anti-pores-dilates/p-16274727/", "Nettoyant gel": "https://www.notino.fr/cosrx/good-morning-gel-nettoyant/", "Toner hydratant": "https://www.notino.fr/isntree/hyaluronic-acid-lotion-tonique-hydratante-visage-a-lacide-hyaluronique/", "Toner sans alcool": "https://www.notino.fr/isntree/hyaluronic-acid-lotion-tonique-hydratante-visage-a-lacide-hyaluronique/", "Toner apaisant": "https://www.notino.fr/isntree/hyaluronic-acid-lotion-tonique-hydratante-visage-a-lacide-hyaluronique/", "Toner à l'eau de riz": "https://www.notino.fr/im-from/", "Sérum acide hyaluronique": "https://www.notino.fr/skin1004/madagascar-centella-hyalu-cica-first-ampoule-serum-hydratant-revitalisant/", "Sérum niacinamide": "https://www.notino.fr/beauty-of-joseon/glow-serum-propolis-niacinamide-serum-illuminateur-regenerant/", "Sérum centella": "https://www.notino.fr/skin1004/madagascar-centella-ampoule-serum-hydratant-pour-apaiser-et-fortifier-la-peau-sensible/p-16136230/", "Lotion BHA douce": "https://www.notino.fr/cosrx/bha-blackhead-power-liquid-essence-exfoliante-anti-points-noirs/", "Crème aux céramides": "https://www.notino.fr/cosrx/hydrium-moisture-power-creme-hydratante-aux-ceramides/", "Crème réparatrice": "https://www.notino.fr/cosrx/hydrium-moisture-power-creme-hydratante-aux-ceramides/", "Gel-crème": "https://www.notino.fr/isntree/clear-skin-8-aha-essence-gel-creme-hydratant-pour-restaurer-la-barriere-cutanee/", "Gel hydratant": "https://www.notino.fr/isntree/clear-skin-8-aha-essence-gel-creme-hydratant-pour-restaurer-la-barriere-cutanee/", "Crème légère": "https://www.notino.fr/isntree/clear-skin-8-aha-essence-gel-creme-hydratant-pour-restaurer-la-barriere-cutanee/", "Huile de camélia": "https://www.notino.fr/dr-feelgood/raw-huile-de-graines-de-camelia-du-japon/p-15842895/", "SPF 50 hydratant": "https://www.notino.fr/-/pd/BEJ00585", "SPF minéral": "https://www.notino.fr/isntree/hyaluronic-acid-creme-solaire-minerale-peaux-sensibles/", "SPF 50 léger": "https://www.notino.fr/-/pd/BEJ00653", "SPF fluide": "https://www.notino.fr/-/pd/BEJ00653", "SPF matifiant": "https://www.notino.fr/-/pd/BEJ00653"};
+
+const $=id=>document.getElementById(id);
+let i=0, picks=[];
+
+function show(){
+  const it=Q[i];
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("step").textContent="Question "+(i+1)+" sur "+Q.length;
+  $("qtext").textContent=it.q;
+  $("opts").innerHTML=it.o.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${o[0]}</button>`).join("");
+  $("back").disabled=i===0;
+}
+
+function score(){
+  const s={dry:0,norm:0,mix:0,oil:0,sens:0,dehy:0,dull:0,red:0,goal:"hyd"};
+  picks.forEach((k,qi)=>{const w=Q[qi].o[k][1];for(const key in w){if(key==="goal")s.goal=w.goal;else s[key]+=w[key]}});
+  return s;
+}
+
+function result(){
+  const s=score();
+  let t;
+  if(s.sens>=3) t="sens";
+  else {
+    const base={dry:s.dry,norm:s.norm,mix:s.mix,oil:s.oil};
+    t=Object.keys(base).reduce((a,b)=>base[b]>base[a]?b:a,"norm");
+  }
+  const T=TYPES[t], tags=[];
+  if(s.dehy>=2 && t!=="dry") tags.push("Tendance déshydratée");
+  if(s.sens>=1 && t!=="sens") tags.push("Un peu réactive");
+  if(s.dull) tags.push("Teint à réveiller");
+  const g=GOALS[s.goal]; tags.push(g[0]);
+  $("rname").textContent=T.name;
+  let why=T.why;
+  if(s.dehy>=2 && t!=="dry") why+=" Votre peau manque aussi d'eau : misez sur l'acide hyaluronique et évitez de la décaper.";
+  $("rwhy").textContent=why+" "+g[1];
+  $("rtags").innerHTML=tags.map(x=>`<span>${x}</span>`).join("");
+  $("rrit").innerHTML=[["Le matin",T.am],["Le soir",T.pm]].map(([h,l])=>`<div><h4>${h}</h4><ol>${l.map(x=>`<li>${x}</li>`).join("")}</ol></div>`).join("");
+  $("ract").innerHTML=T.act.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+  $("ravoid").innerHTML=T.avoid.map(x=>`<span>${x}</span>`).join("");
+  $("rprod").innerHTML=T.prod.map(p=>`<div>${p}<small>${LINKS[p]?"Sélection Fuyuki":"Sélection Fuyuki à venir"}</small>${LINKS[p]?`<a href="${LINKS[p]}" target="_blank" rel="noopener sponsored">Voir le produit →</a>`:""}</div>`).join("");
+  $("quiz").style.display="none"; $("result").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+  window._txt=`Mon type de peau : ${T.name}\n\nLe matin :\n${T.am.map((x,k)=>(k+1)+". "+x).join("\n")}\n\nLe soir :\n${T.pm.map((x,k)=>(k+1)+". "+x).join("\n")}\n\nMes actifs : ${T.act.map(a=>a[0]).join(", ")}\n\nRituel Fuyuki`;
+}
+
+$("opts").addEventListener("click",e=>{
+  const b=e.target.closest(".opt"); if(!b) return;
+  picks[i]=+b.dataset.k;
+  if(i<Q.length-1){i++;show()} else {$("prog").style.width="100%";result()}
+});
+$("back").addEventListener("click",()=>{if(i>0){i--;show()}});
+$("again").addEventListener("click",()=>{i=0;picks=[];$("result").style.display="none";$("quiz").style.display="block";show()});
+$("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(window._txt);$("copy").textContent="Rituel copié"}catch(err){$("copy").textContent="Copie impossible ici"}
+  setTimeout(()=>{$("copy").textContent="Copier mon rituel"},2500);
+});
+show();
+}
+</script>
+<style>
+.tq{position:fixed;top:10px;right:12px;z-index:40;border:1px solid light-dark(#c3d3e3,#33475c);background:light-dark(#ffffffd9,#1c2a3bd9);color:light-dark(#4f627a,#aebdcf);border-radius:99px;min-height:40px;min-width:40px;font-size:18px;cursor:pointer;box-shadow:0 6px 16px -8px #2e405788}
+</style>
+<button type="button" class="tq" data-theme-toggle><span class="ti">❄</span></button>
+<style>
+:root,:root[data-theme],:root[data-theme=dark],:root[data-palette]{color-scheme:light!important}
+:root[data-palette]{--ink:#22324a!important;--soft:#4f627a;--pink:#2f5d7c!important;--blush:#e3edf4!important;--card:#ffffffe8!important;--sh:#2e4057}
+:root[data-palette] body{color:#22324a!important}
+:root[data-palette=blanc]{--bg:#f3f7fb;--bg2:#ffffff;--ice:#eef4fa;--line:#d3dfea}
+:root[data-palette=blanc] body{background:radial-gradient(60% 40% at 85% 0%,#e6eef4 0%,transparent 70%),radial-gradient(70% 45% at 0% 35%,#e6f0f9 0%,transparent 70%),linear-gradient(180deg,#f3f7fb,#ffffff 75%)!important;background-attachment:fixed!important}
+:root[data-palette=bleu]{--bg:#9fc2e4;--bg2:#cfe1f2;--ice:#e3eef8;--line:#a9c3dc;--soft:#3c5470}
+:root[data-palette=bleu] body{background:radial-gradient(60% 40% at 85% 0%,#c9d9e6 0%,transparent 70%),radial-gradient(70% 45% at 0% 35%,#7fa9d3 0%,transparent 70%),radial-gradient(80% 50% at 100% 90%,#b7d2ec 0%,transparent 70%),linear-gradient(180deg,#9fc2e4,#cfe1f2 80%)!important;background-attachment:fixed!important}
+:root[data-palette=bleu] body::after{opacity:1}
+:root[data-palette=blanc] body::before{opacity:.12}
+</style>
+<script>
+{const R=document.documentElement;R.dataset.theme="light";try{new MutationObserver(()=>{if(R.dataset.theme!=="light")R.dataset.theme="light";}).observe(R,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
+const cur=()=>R.dataset.palette||"blanc";
+const paint=()=>document.querySelectorAll("[data-theme-toggle]").forEach(b=>{const n=cur()==="bleu"?"blanc":"bleu";b.querySelector(".ti").textContent="❄";const l=b.querySelector(".tl");if(l)l.textContent=n==="bleu"?"Version bleue":"Version blanche";b.setAttribute("aria-label",n==="bleu"?"Passer en version bleue":"Passer en version blanche");b.dataset.next=n;});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-toggle]");if(!b)return;const t=cur()==="bleu"?"blanc":"bleu";R.dataset.palette=t;try{localStorage.setItem("fuyuki-palette",t)}catch(x){}paint();});
+paint();}
+</script>
+</body>
+</html>
