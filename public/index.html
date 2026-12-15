@@ -340,6 +340,34 @@ body.adhd .why, body.adhd #s-home .focus{display:none!important}
 #vb-prev{display:block;width:62%;margin:12px auto;border-radius:18px;box-shadow:0 6px 24px rgba(34,50,74,.2)}
 #vb-save .btn{text-align:center;text-decoration:none}
 </style>
+<style>
+.bistats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.bistat{background:var(--card,#fff);border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(34,50,74,.08);display:flex;flex-direction:column}
+.bistat b{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:26px;line-height:1.1}
+.bistat span{font-size:13px;opacity:.75}.bistat em{font-style:normal;font-size:12px;color:var(--pink);margin-top:4px}
+.biweek{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}
+.biday{display:flex;flex-direction:column;align-items:center;gap:6px}.biday small{font-size:12px;opacity:.7;text-transform:uppercase}
+.biw{width:100%;height:70px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);display:flex;align-items:flex-end;overflow:hidden}
+.biw i{display:block;width:100%;background:#9fc5e8;border-radius:10px 10px 0 0}
+.bidot{display:inline-block;width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ink) 15%,transparent);vertical-align:middle}.bidot.on{background:var(--pink)}
+.bidrop{display:inline-block;width:10px;height:12px;border-radius:3px;background:#9fc5e8;vertical-align:middle}
+#bi-prev{display:block;width:60%;margin:12px auto;border-radius:18px;box-shadow:0 6px 24px rgba(34,50,74,.2)}
+.bibanner,.cycard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:0}
+.bibanner>span{font-size:26px}.bibanner div,.cycard div{display:flex;flex-direction:column}.bibanner small{opacity:.75}
+.cycard .cyic{font-size:30px}.cycard small{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--pink)}.cycard b{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:19px}.cycard span{font-size:13px;opacity:.8}
+.cylab{display:flex;flex-direction:column;gap:4px;font-size:14px;margin:0 0 10px}.cylab input,.cylab select{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.cynow{text-align:center}.cynow small{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--pink)}.cynow h3{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:24px;margin:4px 0 6px}
+.cyic.big{font-size:44px}.cyv{background:rgba(234,242,249,.7);border-radius:12px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;margin:8px 0}
+.cyv b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.cygo{display:flex;flex-wrap:wrap;gap:8px}.cygo .btn{flex:1 1 30%;margin:0;padding:10px 8px;font-size:14px}
+.cyrow{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.cyrow:last-child{border:0}
+.cyrow>span{font-size:22px;flex:0 0 30px;line-height:1.2}.cyrow small{display:block;font-size:12px;opacity:.7}.cyrow p{margin:2px 0 0;font-size:14px}.cyrow.on b{color:var(--pink)}
+#tl-box{margin:10px 0 0}#tl-vid{display:block;width:70%;margin:12px auto;border-radius:18px;box-shadow:0 6px 24px rgba(34,50,74,.2)}
+.lunecard{background:linear-gradient(135deg,#22324A,#3c5476);color:#fff;border-radius:18px;padding:14px;margin:4px 0 12px}
+.lunetop{display:flex;gap:12px;align-items:center;margin-bottom:10px}.luneic{font-size:34px}.lunecard small{font-size:11px;font-weight:600;letter-spacing:.14em;opacity:.8}.lunecard p{margin:2px 0 0;font-size:15px;line-height:1.4}
+.lunecard .btn{margin:0}.lunecard .btn.alt{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+</style>
+<style>.cyfood span{font-size:14px;line-height:1.45}.cyfa{font-size:13px!important;opacity:.85}</style>
 <style id="masc">
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap");
 :root,:root[data-palette]{--pink:#1d3f5a!important;--blush:#e1e8ee!important;--ink:#18263a!important;--line:#c5d1dc}
@@ -611,6 +639,7 @@ if(!seen) window.openIntro();
       <button type="button" class="tile" data-win="s-eau"><span class="ti-ic">💧</span><b>Mon eau</b><span class="ti-s" id="ti-eau">Verres du jour</span></button>
       <button type="button" class="tile" data-win="s-mood"><span class="ti-ic">📔</span><b>Mon journal</b><span class="ti-s" id="ti-mood">Humeur et peau</span></button>
       <button type="button" class="tile" data-win="s-defis"><span class="ti-ic">🏆</span><b>Défis</b><span class="ti-s" id="ti-defis">Le défi 7 jours</span></button>
+         <button type="button" class="tile" data-win="s-bilan" id="tile-bilan"><span class="ti-ic">📊</span><b>Mon bilan</b><span class="ti-s" id="ti-bilan">Ma semaine</span></button>
     </div>
     <div class="adfbar" id="adfbar" hidden><span>🎯 Mode Focus</span><button type="button" class="btn" id="adf-go" style="width:auto;margin:0">▶ Juste 2 minutes</button></div>
     <div class="card" id="myroutine"><div class="k">MA ROUTINE</div><h3 style="margin:4px 0 2px">Mes soins à moi</h3><p class="small" style="margin:0 0 8px">Ajoutez vos propres gestes et cochez-les chaque jour.</p>
@@ -1203,6 +1232,36 @@ if(!seen) window.openIntro();
       <div class="row" id="vb-save" hidden><a class="btn" id="vb-dl" download="mon-vision-board.png">Enregistrer l'image</a><button type="button" class="btn alt" id="vb-share">Partager</button></div>
     </div>
     <p class="small" style="text-align:center">Vos photos restent uniquement sur ce téléphone.</p>
+  </section>
+  <section class="screen" id="s-bilan">
+    <button class="backbtn" type="button" id="bi-back" aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
+    <div class="k" style="font-size:13px;font-weight:600;color:var(--pink);letter-spacing:.2em;margin-top:6px">週 · MON BILAN</div>
+    <h2 class="sub-h">Ma semaine</h2>
+    <p class="small" id="bi-range" style="margin:0 0 12px"></p>
+    <div class="bistats" id="bi-stats"></div>
+    <div class="card"><h3 style="margin:0 0 10px">Jour par jour</h3><div class="biweek" id="bi-week"></div>
+      <p class="small" style="margin:8px 0 0"><span class="bidot on"></span> rituel fait &nbsp; <span class="bidrop"></span> eau</p></div>
+    <div class="card bicard"><div class="k" style="font-size:12px;font-weight:600;color:var(--pink);letter-spacing:.14em">CE QUE VOTRE SEMAINE MONTRE</div><p id="bi-insight" style="margin:6px 0 0"></p></div>
+    <div class="card"><h3 style="margin:0 0 6px">Partager ma semaine</h3><p class="small" style="margin:0 0 10px">Une image de votre bilan, prête pour une story.</p>
+      <button type="button" class="btn" id="bi-img">Créer l'image</button>
+      <img id="bi-prev" alt="Aperçu du bilan" hidden>
+      <div class="row" id="bi-save" hidden><a class="btn" id="bi-dl" download="mon-bilan.png" style="text-align:center;text-decoration:none">Enregistrer</a><button type="button" class="btn alt" id="bi-share">Partager</button></div>
+    </div>
+  </section>
+  <section class="screen" id="s-cycle">
+    <button class="backbtn" type="button" id="cy-back" aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
+    <div class="k" style="font-size:13px;font-weight:600;color:var(--pink);letter-spacing:.2em;margin-top:6px">月 · MON CYCLE</div>
+    <h2 class="sub-h">Ma routine selon mon cycle</h2>
+    <div id="cy-now"></div>
+    <div class="card"><h3 style="margin:0 0 8px">Mes dates</h3>
+      <label class="cylab">Premier jour de mes dernières règles<input type="date" id="cy-start"></label>
+      <label class="cylab">Durée habituelle de mon cycle<select id="cy-len"></select></label>
+      <label class="cylab">Durée de mes règles<select id="cy-plen"></select></label>
+      <p class="small" id="cy-auto" style="margin:6px 0 0"></p>
+      <button type="button" class="btn" id="cy-save" style="margin-top:10px">Enregistrer</button>
+    </div>
+    <div class="card"><h3 style="margin:0 0 8px">Les 4 saisons du cycle</h3><p class="small" style="margin:0 0 6px">Des idées pour nourrir chaque phase, pas un régime : écoutez votre faim et vos envies.</p><div id="cy-all"></div></div>
+    <p class="small" style="text-align:center">Ce n'est qu'une estimation à partir de vos dates. Avec une contraception hormonale, des cycles irréguliers, une grossesse ou la ménopause, ces phases ne se vivent pas de la même façon. Une douleur forte ou inhabituelle se montre à un médecin.</p>
   </section>
   <section class="screen" id="s-medit">
     <button class="backbtn" type="button" data-back aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
@@ -2146,7 +2205,9 @@ const WRA=[
  {"id": "m_vision", "n": "Mon tableau de vision écrit", "d": "6 domaines de ma vie", "qs": ["Corps et santé. Comment vous sentez-vous dans votre corps ? Écrivez au présent.", "Amour et relations. Qui partage votre vie, et comment vous vous sentez à leurs côtés ?", "Travail et argent. Ce que vous faites, comment vous êtes payé, ce que ça vous permet.", "Maison et cadre de vie. Où vivez-vous ? Décrivez la pièce où vous vous sentez le mieux.", "Amitiés et entourage. Qui vous entoure, et que faites-vous ensemble ?", "Moi intérieur. Qui êtes-vous devenu ? Ce que vous ressentez au quotidien.", "Choisissez UN domaine pour ce mois-ci, et écrivez une action concrète pour vous en rapprocher."], "h": ["Énergie, sommeil, peau, mouvement : décrivez le ressenti, pas seulement l'apparence.", "Décrivez la qualité du lien : la tendresse, le respect, les rires.", "Osez écrire un chiffre. Le flou donne des résultats flous.", "La lumière, les matières, la vue depuis la fenêtre.", "Les personnes qui vous tirent vers le haut ont une place dans ce tableau.", "Paix, joie, confiance : c'est souvent ce domaine qui fait bouger tous les autres.", "Tout ne se manifeste pas en même temps. Un focus à la fois donne plus de force."]},
  {"id": "m_croyance", "n": "Lever une croyance limitante", "d": "Pour se débloquer", "qs": ["Le domaine où vous vous sentez bloqué. Écrivez la phrase qui revient dans votre tête à ce sujet.", "D'où vient cette croyance ? Qui vous l'a dite, ou quel moment vous l'a fait croire ?", "Trouvez 3 preuves que cette croyance n'est pas toujours vraie, dans votre vie ou autour de vous.", "Écrivez la nouvelle croyance que vous choisissez, au présent.", "Comment agit une personne qui croit déjà cela ? Écrivez une chose qu'elle ferait cette semaine, et faites-la."], "h": ["Exemples : « L'argent est difficile à gagner », « Je ne suis pas assez… », « Ça ne marche jamais pour moi ».", "Souvent, elle appartient à quelqu'un d'autre : un parent, un prof, une ancienne relation.", "Une seule exception suffit à montrer qu'une croyance n'est pas une loi.", "Elle doit vous sembler un peu vraie aujourd'hui. Si c'est trop loin, ajoutez « J'apprends à… » ou « De plus en plus… ».", "Agir comme si, c'est la façon la plus rapide de faire entrer une croyance dans le corps."]},
  {"id": "m_woop", "n": "Manifester avec un plan", "d": "La méthode WOOP", "qs": ["Votre vœu. Ce que vous souhaitez vraiment, réalisable dans les semaines qui viennent.", "Le meilleur résultat. Imaginez-le pleinement : qu'est-ce que vous ressentez quand c'est fait ?", "L'obstacle intérieur. Qu'est-ce qui, en vous, pourrait vous empêcher d'y arriver ? Une peur, une habitude, une émotion.", "Votre plan, sous la forme : « Si [obstacle] arrive, alors je [action]. »"], "h": ["WOOP a été créée par la psychologue Gabriele Oettingen. Les études montrent qu'elle aide à atteindre ses objectifs bien plus que la seule visualisation.", "Prenez le temps de vous y voir, comme dans le script de manifestation.", "Cherchez l'obstacle en vous, pas chez les autres : c'est le seul sur lequel vous avez la main.", "Exemple : « Si j'ai envie de remettre à demain, alors je fais seulement 5 minutes. » Ce « si… alors » se déclenche presque tout seul au bon moment."]},
- {"id": "m_merci", "n": "La gratitude anticipée", "d": "10 mercis au passé", "qs": ["Écrivez 10 phrases qui commencent par « Merci pour… », comme si vos souhaits s'étaient déjà réalisés. Mélangez petits et grands bonheurs.", "Relisez votre liste à voix basse. Entourez celui qui vous fait le plus vibrer : c'est votre priorité du moment."], "h": ["Exemple : « Merci pour ce voyage au Japon », « Merci pour cette mâchoire détendue », « Merci pour ce nouveau client ». Ressentez chaque merci avant de passer au suivant.", "Vous pouvez reprendre cette phrase dans la méthode 3-6-9."]}
+ {"id": "m_merci", "n": "La gratitude anticipée", "d": "10 mercis au passé", "qs": ["Écrivez 10 phrases qui commencent par « Merci pour… », comme si vos souhaits s'étaient déjà réalisés. Mélangez petits et grands bonheurs.", "Relisez votre liste à voix basse. Entourez celui qui vous fait le plus vibrer : c'est votre priorité du moment."], "h": ["Exemple : « Merci pour ce voyage au Japon », « Merci pour cette mâchoire détendue », « Merci pour ce nouveau client ». Ressentez chaque merci avant de passer au suivant.", "Vous pouvez reprendre cette phrase dans la méthode 3-6-9."]},
+ {"id": "m_nl", "lune": 1, "n": "Intentions de nouvelle lune", "d": "Semer pour le mois", "qs": ["Installez-vous au calme, allumez une bougie si vous aimez, et respirez lentement 3 fois. Qu'est-ce que vous voulez semer pour ce nouveau cycle ?", "Écrivez 1 à 3 intentions, au présent : « Je… »", "Pour chaque intention, ce que vous ressentirez quand elle sera réalisée.", "Ce que vous êtes prêt à laisser de côté pour leur faire de la place.", "Une petite action pour chaque intention, à faire avant la pleine lune."], "h": ["La nouvelle lune symbolise un nouveau départ. On pose peu d'intentions, mais des intentions qui comptent vraiment.", "Une intention par ligne, précise et positive.", "Prenez le temps de vous y voir : c'est l'émotion qui donne sa force à l'intention.", "Un temps, une habitude, une peur : faire de la place, c'est déjà s'engager.", "Dans environ 15 jours, la pleine lune sera le moment de faire le point."]},
+ {"id": "m_pl", "lune": 1, "n": "Lâcher-prise de pleine lune", "d": "Faire le point et libérer", "qs": ["Relisez vos intentions de nouvelle lune. Qu'est-ce qui a avancé, même un peu ?", "Ce dont vous êtes fier depuis deux semaines.", "Ce que vous voulez lâcher : une peur, une habitude, une rancune, une croyance.", "Écrivez une lettre de lâcher-prise : « Je te remercie pour ce que tu m'as appris, et je te laisse partir. »", "Trois mercis pour ce cycle de lune."], "h": ["Célébrez chaque petit pas : la gratitude entretient l'élan.", "Même les petites victoires comptent. Surtout elles.", "La pleine lune est traditionnellement le moment de libérer ce qui pèse.", "Sur papier, vous pouvez ensuite la déchirer, ou la brûler en toute sécurité, comme un geste symbolique.", "Terminez en douceur : la prochaine nouvelle lune ouvrira un nouveau cycle."]}
 ];
 function wPaper(){
   const pap=!!S.wrPaper, g=WR&&WR.g;
@@ -2159,7 +2220,7 @@ function wPaper(){
   $("s-write").classList.toggle("aff", !!(g&&g.aff));
 }
 function paintWra(){
-  $("wra-list").innerHTML = WRA.map(g=>`<button type="button" class="medit" data-g="${g.id}" style="padding:10px 0;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:0"><div><b style="font-size:17px">${g.n}</b><span>${g.aff?"Affirmations à recopier":g.d}</span></div><em>${g.aff?g.qs.length+" phrases":g.qs.length+" étape"+(g.qs.length>1?"s":"")}</em></button>`).join("");
+  $("wra-list").innerHTML = WRA.filter(g=>!g.lune).map(g=>`<button type="button" class="medit" data-g="${g.id}" style="padding:10px 0;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:0"><div><b style="font-size:17px">${g.n}</b><span>${g.aff?"Affirmations à recopier":g.d}</span></div><em>${g.aff?g.qs.length+" phrases":g.qs.length+" étape"+(g.qs.length>1?"s":"")}</em></button>`).join("");
   document.querySelectorAll("#wr-mode button").forEach(b=>{ const on=(b.dataset.p==="1")===!!S.wrPaper; b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); b.setAttribute("role","radio"); });
 }
 $("wr-mode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; S.wrPaper = b.dataset.p==="1"; save(); paintWra(); });
@@ -2606,6 +2667,209 @@ $("vb-export").addEventListener("click",async()=>{
   catch(e){ alert("L'image n'a pas pu être créée."); }
   $("vb-export").disabled=false; $("vb-export").textContent="Créer mon fond d'écran";
 });
+
+// ---------- bilan de la semaine ----------
+const BRAND_M = document.title.indexOf("Fuyuki")>=0;
+function biDays(off){ const out=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i-off); out.push(d); } return out; }
+function biLab(k,v){ const b=document.querySelector('#s-mood .mq[data-m="'+k+'"] button[data-v="'+v+'"]'); return b?b.textContent:""; }
+function biCalc(off){
+  const D=biDays(off), A=S.act||{}, W=S.water||{}, J=S.journal||{}, GO=S.wgoal||8;
+  const rows=D.map(d=>{ const k=adk(d); return {d, act:(A[k]||0)>0, w:W[k]||0, j:J[k]||{}}; });
+  const avg=(key)=>{ const v=rows.map(r=>r.j[key]).filter(x=>x!==undefined&&x!==null&&x!==""); return v.length? v.reduce((a,b)=>a+(+b),0)/v.length : null; };
+  return {rows, GO, active:rows.filter(r=>r.act).length, water:rows.reduce((a,r)=>a+r.w,0)/7, waterOk:rows.filter(r=>r.w>=GO).length,
+          mo:avg("mo"), st:avg("st"), sl:avg("sl"), pe:avg("pe"), en:avg("en"), noted:rows.filter(r=>Object.keys(r.j).length).length};
+}
+function biInsight(B, prev){
+  const R=B.rows, cmp=(key, test, lab)=>{ const y=R.filter(r=>test(r)&&r.j[key]), n=R.filter(r=>!test(r)&&r.j[key]); if(y.length<2||n.length<2) return null;
+    const a=y.reduce((s,r)=>s+(+r.j[key]),0)/y.length, b=n.reduce((s,r)=>s+(+r.j[key]),0)/n.length; return (a-b>=.4)?lab:null; };
+  const t = cmp("pe", r=>r.act, "Les jours où vous avez fait un rituel, votre peau était notée plus belle que les autres jours.")
+    || cmp("st", r=>r.act, "Les jours avec un rituel, votre stress était plus bas. Votre corps a remarqué ces minutes pour vous.")
+    || cmp("mo", r=>r.act, "Votre humeur était meilleure les jours où vous avez pris un moment pour vous.")
+    || cmp("pe", r=>r.w>=B.GO, "Les jours où vous avez bu toute votre eau, votre peau était plus belle.")
+    || cmp("en", r=>r.j.sl>=3, "Après une bonne nuit, votre énergie était nettement meilleure.");
+  if(t) return t;
+  if(B.noted<3) return "Notez votre humeur, votre stress et votre peau quelques jours de plus dans « Mon journal » : l'appli fera apparaître les liens avec vos rituels.";
+  if(prev && B.active>prev.active) return "Vous avez fait "+(B.active-prev.active)+" jour"+(B.active-prev.active>1?"s":"")+" de plus que la semaine dernière. C'est comme ça qu'une habitude s'installe.";
+  if(B.active>=5) return "Une semaine très régulière. Votre routine fait maintenant partie de vos journées.";
+  return "Chaque jour compte, même 2 minutes. Visez un jour de plus que cette semaine.";
+}
+let BIPREV=null;
+function paintBilan(){
+  const B=biCalc(0), P=biCalc(7); BIPREV=P;
+  const fmtD=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+  $("bi-range").textContent="Du "+fmtD(B.rows[0].d)+" au "+fmtD(B.rows[6].d);
+  const diff=B.active-P.active, card=(big,lab,sub)=>`<div class="bistat"><b>${big}</b><span>${lab}</span>${sub?`<em>${sub}</em>`:""}</div>`;
+  $("bi-stats").innerHTML =
+    card(B.active+"/7","jours de rituel", diff>0?"+"+diff+" vs semaine dernière":diff<0?diff+" vs semaine dernière":"comme la semaine dernière") +
+    card(B.water.toFixed(1).replace(".",","),"verres d'eau par jour", B.waterOk+" jour"+(B.waterOk>1?"s":"")+" objectif atteint") +
+    card(B.mo!==null?biLab("mo",Math.round(B.mo)):"–","humeur moyenne", B.st!==null?"stress "+biLab("st",Math.round(B.st)).toLowerCase():"") +
+    card(B.pe!==null?biLab("pe",Math.round(B.pe)):"–","peau", B.sl!==null?"sommeil : "+biLab("sl",Math.round(B.sl)).toLowerCase():"");
+  const mx=Math.max(B.GO,...B.rows.map(r=>r.w));
+  $("bi-week").innerHTML=B.rows.map(r=>`<div class="biday"><div class="biw"><i style="height:${Math.round(r.w/mx*100)}%"></i></div><span class="bidot ${r.act?"on":""}"></span><small>${r.d.toLocaleDateString("fr-FR",{weekday:"narrow"})}</small></div>`).join("");
+  $("bi-insight").textContent=biInsight(B,P);
+  $("bi-prev").hidden=true; $("bi-save").hidden=true;
+  try{ S.biSeen=adk(new Date()); save(); }catch(e){}
+  paintBiBanner();
+}
+async function biImage(){
+  try{ await document.fonts.ready; }catch(e){}
+  const B=biCalc(0), W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const cs=getComputedStyle(document.documentElement), pink=(cs.getPropertyValue("--pink")||"").trim()||"#2f5d7c", ink="#22324A";
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#EAF2F9"); g.addColorStop(1,"#FBF7F8"); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.textAlign="center"; x.fillStyle=pink; x.font="600 32px Montserrat, Arial, sans-serif"; x.fillText("週  ·  MA SEMAINE GLOW UP", W/2, 300);
+  x.fillStyle=ink; x.font="italic 500 92px Lora, Georgia, serif"; x.fillText(B.active+" jours sur 7", W/2, 420);
+  x.font="400 34px Montserrat, Arial, sans-serif"; x.fillStyle="#4F627A"; x.fillText("pour prendre soin de moi", W/2, 480);
+  const bw=110, gap=24, x0=(W-(7*bw+6*gap))/2, mx=Math.max(B.GO,...B.rows.map(r=>r.w));
+  B.rows.forEach((r,i)=>{ const px=x0+i*(bw+gap), top=600, h=420;
+    x.fillStyle="#ffffff"; x.beginPath(); x.roundRect(px,top,bw,h,28); x.fill();
+    const wh=Math.round(r.w/mx*(h-40)); x.fillStyle="#C9DEF0"; x.beginPath(); x.roundRect(px+14,top+h-20-wh,bw-28,Math.max(wh,0),18); x.fill();
+    x.fillStyle=r.act?pink:"#D9E3EE"; x.beginPath(); x.arc(px+bw/2,top+h+50,20,0,7); x.fill();
+    x.fillStyle="#4F627A"; x.font="500 28px Montserrat, Arial, sans-serif"; x.fillText(r.d.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".",""), px+bw/2, top+h+120); });
+  const lines=[[B.water.toFixed(1).replace(".",",")+" verres d'eau par jour"], B.pe!==null?["Peau : "+biLab("pe",Math.round(B.pe))]:[], B.mo!==null?["Humeur : "+biLab("mo",Math.round(B.mo))]:[]].filter(l=>l.length);
+  x.fillStyle=ink; x.font="500 40px Montserrat, Arial, sans-serif"; lines.forEach((l,i)=>x.fillText(l[0], W/2, 1300+i*70));
+  x.fillStyle=pink; x.font="italic 500 46px Lora, Georgia, serif"; x.fillText(document.title.split(/[·,]/)[0].trim(), W/2, H-120);
+  return c;
+}
+function paintBiBanner(){
+  let b=document.getElementById("bi-banner");
+  if(!b){ const nav=document.getElementById("pillars"); if(!nav) return; b=document.createElement("button"); b.type="button"; b.id="bi-banner"; b.className="card bibanner"; b.innerHTML='<span>📊</span><div><b>Votre bilan de la semaine est prêt</b><small>Vos jours, votre eau, votre humeur, et ce qu\'ils racontent.</small></div>'; nav.before(b); b.addEventListener("click",()=>openBilan()); }
+  const d=new Date(), wd=d.getDay(); // dimanche = 0, lundi = 1
+  const seen=S.biSeen, today=adk(d), y=new Date(); y.setDate(y.getDate()-1);
+  b.hidden = !((wd===0 && seen!==today) || (wd===1 && seen!==today && seen!==adk(y)));
+  try{ const B=biCalc(0); $("ti-bilan").textContent=B.active+"/7 cette semaine"; }catch(e){}
+}
+function openBilan(){ brPrev=document.querySelector(".screen.on")?.id||"s-choose"; paintBilan(); show("s-bilan"); window.scrollTo(0,0); }
+$("tile-bilan").addEventListener("click",()=>{ paintBilan(); });
+$("bi-back").addEventListener("click",()=>show(brPrev||"s-choose"));
+$("bi-img").addEventListener("click",async()=>{ const c=await biImage(), u=c.toDataURL("image/png"); $("bi-prev").src=u; $("bi-prev").hidden=false; $("bi-dl").href=u; $("bi-save").hidden=false;
+  $("bi-share").hidden=!navigator.canShare; $("bi-share").onclick=async()=>{ try{ const bl=await (await fetch(u)).blob(), fl=new File([bl],"mon-bilan.png",{type:"image/png"}); if(navigator.canShare({files:[fl]})) await navigator.share({files:[fl]}); }catch(e){} }; });
+setTimeout(paintBiBanner,0);
+
+// ---------- mode cycle ----------
+const CYP=[
+ {k:"m", n:"Phase menstruelle", sai:"Votre hiver intérieur", ic:"🌑",
+  t:"L'énergie est plus basse, la peau peut être plus sensible ou plus terne, et le visage un peu gonflé. C'est le moment de ralentir et de faire doux.",
+  v:"Rituels doux : mains chaudes, drainage léger, pression très légère. Eau fraîche plutôt que glacée.",
+  a:["Du fer pour compenser les pertes : lentilles, pois chiches, épinards, viande ou poisson.","De la vitamine C au même repas pour mieux l'absorber : agrumes, kiwi, poivron.","Du chaud et du réconfortant : soupes, bouillons, tisane de gingembre.","Du magnésium, qui aide à se détendre : chocolat noir, amandes, banane."],
+  go:[["go-breath","Respirer"],["go-medit","Méditer"],["go-write","Écrire"]]},
+ {k:"f", n:"Phase folliculaire", sai:"Votre printemps", ic:"🌒",
+  t:"L'énergie remonte jour après jour, le moral suit, et la peau s'éclaircit souvent. Idéal pour commencer quelque chose de nouveau.",
+  v:"Le rituel complet, et un peu plus d'intensité : eau froide, lumière du matin, nouveaux défis.",
+  a:["Du frais et du coloré : crudités, salades, graines germées, fruits.","Des protéines légères : œufs, poisson, tofu.","Des aliments fermentés pour le microbiote : yaourt, kéfir, kimchi, choucroute."],
+  go:[["go-light","Lumière du matin"],["go-froid","Eau froide"],["go-shake","Shaking"]]},
+ {k:"o", n:"Phase ovulatoire", sai:"Votre été", ic:"🌕",
+  t:"C'est souvent le pic d'énergie et de confiance. Le teint est plus lumineux : un bon moment pour vos photos avant / après.",
+  v:"Rituels toniques, eau froide, et c'est le moment idéal pour votre vision board et vos intentions.",
+  a:["Des fibres : légumes, fruits rouges, céréales complètes.","Des antioxydants pour l'éclat : baies, légumes très colorés, thé vert.","Des oméga-3 : sardines, saumon, noix, graines de lin.","Beaucoup d'eau : la chaleur du corps monte un peu."],
+  go:[["go-froid","Eau froide"],["go-shake","Shaking"],["go-vb","Vision board"]]},
+ {k:"l", n:"Phase lutéale", sai:"Votre automne", ic:"🌖",
+  t:"L'énergie baisse doucement, le stress et l'irritabilité peuvent monter, la peau peut devenir plus grasse et le visage plus gonflé en fin de phase.",
+  v:"Drainage du visage, détente de la mâchoire, respiration le soir et un bon sommeil. Moins de sel, plus d'eau.",
+  a:["Des glucides complets pour calmer les fringales : patate douce, riz complet, flocons d'avoine.","Du magnésium : chocolat noir, amandes, légumes verts, banane.","Moins de sel, de café et d'alcool si vous vous sentez gonflée ou irritable.","Des tisanes le soir : camomille, verveine, mélisse."],
+  go:[["go-lex","Lexique du visage"],["go-breath","Respirer"],["go-ground","Pieds nus"]]},
+];
+function cyDetect(){ const J=S.journal||{}; let best=null; for(let i=0;i<70;i++){ const d=new Date(); d.setDate(d.getDate()-i); const p=new Date(d); p.setDate(p.getDate()-1);
+  if((J[adk(d)]||{}).re>=1 && !((J[adk(p)]||{}).re>=1)){ best=d; break; } } return best; }
+function cyIso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function cyState(){
+  const C=S.cyc||{}; let st=C.start?new Date(C.start+"T12:00:00"):null; const det=cyDetect(); if(det && (!st || det>st)) st=det;
+  if(!st) return null; const len=C.len||28, plen=C.plen||5, now=new Date(); now.setHours(12,0,0,0);
+  let n=Math.floor((now-st)/864e5); if(n<0) return null; const day=(n%len)+1, ov=len-14;
+  const ph = day<=plen?0 : day<ov-1?1 : day<=ov+1?2 : 3;
+  const next=new Date(st); next.setDate(next.getDate()+(Math.floor(n/len)+1)*len);
+  return {day, len, ph:CYP[ph], next, late:n>=len+7, st};
+}
+function cyCard(){
+  if(BRAND_M) return; let c=document.getElementById("cy-card"); const v=document.getElementById("pl-visage"); if(!v) return;
+  if(!c){ c=document.createElement("button"); c.type="button"; c.id="cy-card"; c.className="card cycard"; const intro=v.querySelector(".plintro"); if(intro) intro.after(c); else v.prepend(c); c.addEventListener("click",openCycle); }
+  const X=cyState();
+  c.innerHTML = X ? `<span class="cyic">${X.ph.ic}</span><div><small>MON CYCLE · JOUR ${X.day}</small><b>${X.ph.sai}</b><span>${X.ph.v}</span></div>`
+                  : `<span class="cyic">🌙</span><div><small>NOUVEAU · MON CYCLE</small><b>Une routine qui suit votre cycle</b><span>Indiquez vos dates : l'appli adapte vos rituels à chaque phase.</span></div>`;
+}
+function paintCycle(){
+  const C=S.cyc||{}, X=cyState();
+  $("cy-len").innerHTML=Array.from({length:20},(_,i)=>21+i).map(n=>`<option value="${n}" ${n===(C.len||28)?"selected":""}>${n} jours</option>`).join("");
+  $("cy-plen").innerHTML=[2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${n===(C.plen||5)?"selected":""}>${n} jours</option>`).join("");
+  $("cy-start").value = X ? cyIso(X.st) : (C.start||""); $("cy-start").max=cyIso(new Date());
+  const det=cyDetect(); $("cy-auto").textContent = det ? "Détecté dans votre journal : règles commencées le "+det.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+"." : "Astuce : notez vos règles dans « Mon journal », la date se mettra à jour toute seule.";
+  $("cy-now").innerHTML = X ? `<div class="card cynow"><div class="cyic big">${X.ph.ic}</div><small>JOUR ${X.day} SUR ${X.len} · ${X.ph.n.toUpperCase()}</small><h3>${X.ph.sai}</h3><p>${X.ph.t}</p>
+      <div class="cyv"><b>Votre routine visage</b><span>${X.ph.v}</span></div>
+      <div class="cyv cyfood"><b>Dans votre assiette</b>${X.ph.a.map(t=>`<span>• ${t}</span>`).join("")}</div>
+      <div class="cygo">${X.ph.go.map(([id,l])=>`<button type="button" class="btn alt" data-go="${id}">${l}</button>`).join("")}</div>
+      <p class="small" style="margin:10px 0 0">${X.late?"Vos règles semblent en retard : mettez à jour la date quand elles arrivent.":"Prochaines règles estimées vers le "+X.next.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+"."}</p></div>`
+    : `<div class="card"><p style="margin:0">Indiquez le premier jour de vos dernières règles pour voir votre phase du moment et la routine qui va avec.</p></div>`;
+  $("cy-all").innerHTML = CYP.map(p=>`<div class="cyrow ${X&&X.ph===p?"on":""}"><span>${p.ic}</span><div><b>${p.sai}</b><small>${p.n}</small><p>${p.v}</p><p class="cyfa">🍽 ${p.a.join(" ")}</p></div></div>`).join("");
+}
+function openCycle(){ brPrev=document.querySelector(".screen.on")?.id||"s-choose"; paintCycle(); show("s-cycle"); window.scrollTo(0,0); }
+$("cy-back").addEventListener("click",()=>{ cyCard(); show(brPrev||"s-choose"); });
+$("cy-save").addEventListener("click",()=>{ S.cyc={start:$("cy-start").value||null, len:+$("cy-len").value, plen:+$("cy-plen").value}; save(); paintCycle(); cyCard(); });
+$("cy-now").addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(!b) return; const t=document.getElementById(b.dataset.go); if(t) t.click(); });
+setTimeout(cyCard,0);
+
+// ---------- timelapse avant / après ----------
+(function(){
+  const cmp=document.getElementById("compare"); if(!cmp) return;
+  const box=document.createElement("div"); box.id="tl-box"; box.innerHTML='<button type="button" class="btn alt" id="tl-go">🎞 Créer mon timelapse</button><video id="tl-vid" playsinline controls loop hidden></video><div class="row" id="tl-save" hidden><a class="btn" id="tl-dl" style="text-align:center;text-decoration:none">Enregistrer la vidéo</a><button type="button" class="btn alt" id="tl-share">Partager</button></div>';
+  cmp.after(box);
+  const sync=()=>{ box.hidden=cmp.hidden; }; sync(); new MutationObserver(sync).observe(cmp,{attributes:true,attributeFilter:["hidden"]});
+})();
+async function tlMake(){
+  const days=PH_DAYS.filter(d=>PH[d]); if(days.length<2) return;
+  const ims=await Promise.all(days.map(d=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=PH[d]; })));
+  try{ await document.fonts.ready; }catch(e){}
+  const W=1080, H=1350, c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const cs=getComputedStyle(document.documentElement), pink=(cs.getPropertyValue("--pink")||"").trim()||"#2f5d7c";
+  const brand=document.title.split(/[·,]/)[0].trim();
+  const draw=(im,a)=>{ if(!im) return; x.globalAlpha=a; const s=Math.max(W/im.naturalWidth,H/im.naturalHeight), w=im.naturalWidth*s, h=im.naturalHeight*s; x.drawImage(im,(W-w)/2,(H-h)/2,w,h); x.globalAlpha=1; };
+  const label=(t,a)=>{ x.globalAlpha=a; x.fillStyle="rgba(255,255,255,.88)"; x.beginPath(); x.roundRect(W/2-170,H-150,340,84,42); x.fill(); x.fillStyle="#22324A"; x.textAlign="center"; x.font="italic 500 46px Lora, Georgia, serif"; x.fillText(t,W/2,H-94); x.globalAlpha=1; };
+  const HOLD=1.4, FADE=.8, END=1.8, seg=HOLD+FADE, T=days.length*seg-FADE+END;
+  const frame=t=>{ x.fillStyle="#EAF2F9"; x.fillRect(0,0,W,H);
+    const k=Math.min(days.length-1,Math.floor(t/seg)), u=t-k*seg;
+    if(t<days.length*seg-FADE){ draw(ims[k],1); if(u>HOLD && k<days.length-1){ const a=(u-HOLD)/FADE; draw(ims[k+1],a); label("Jour "+days[k+1],a); label("Jour "+days[k],1-a); } else label("Jour "+days[k],1); }
+    else { const e=(t-(days.length*seg-FADE))/END; draw(ims[days.length-1],1); x.fillStyle="rgba(234,242,249,"+Math.min(.92,e*1.6)+")"; x.fillRect(0,0,W,H);
+      x.globalAlpha=Math.min(1,e*2); x.textAlign="center"; x.fillStyle=pink; x.font="600 34px Montserrat, Arial, sans-serif"; x.fillText("MON GLOW UP · "+days[days.length-1]+" JOURS",W/2,H/2-40);
+      x.fillStyle="#22324A"; x.font="italic 500 110px Lora, Georgia, serif"; x.fillText(brand,W/2,H/2+90); x.globalAlpha=1; } };
+  const types=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];
+  const mime=(window.MediaRecorder&&types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)))||null;
+  if(!mime || !c.captureStream) throw new Error("rec");
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:mime, videoBitsPerSecond:6e6}), chunks=[];
+  rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+  const done=new Promise(r=>rec.onstop=r);
+  frame(0); rec.start(250); const t0=performance.now();
+  await new Promise(r=>{ const loop=()=>{ const t=(performance.now()-t0)/1000; frame(Math.min(t,T)); if(t<T) requestAnimationFrame(loop); else r(); }; requestAnimationFrame(loop); });
+  rec.stop(); await done;
+  return new Blob(chunks,{type:mime.split(";")[0]});
+}
+$("tl-go").addEventListener("click",async()=>{
+  const b=$("tl-go"); b.disabled=true; b.textContent="Création de la vidéo…";
+  try{ const bl=await tlMake(); if(!bl) throw 0; const u=URL.createObjectURL(bl), ext=bl.type.indexOf("mp4")>=0?"mp4":"webm";
+    $("tl-vid").src=u; $("tl-vid").hidden=false; $("tl-vid").play().catch(()=>{}); $("tl-dl").href=u; $("tl-dl").download="mon-glow-up."+ext; $("tl-save").hidden=false;
+    $("tl-share").hidden=!navigator.canShare; $("tl-share").onclick=async()=>{ try{ const fl=new File([bl],"mon-glow-up."+ext,{type:bl.type}); if(navigator.canShare({files:[fl]})) await navigator.share({files:[fl]}); }catch(e){} }; }
+  catch(e){ alert("Votre téléphone ne permet pas de créer la vidéo ici. Essayez depuis Chrome ou Safari à jour."); }
+  b.disabled=false; b.textContent="🎞 Recréer mon timelapse";
+});
+
+// ---------- rituels de la lune ----------
+const LUNE_REF=Date.UTC(2000,0,6,18,14), LUNE_P=29.530588853;
+function luneAge(d){ return (((d-LUNE_REF)/864e5)%LUNE_P+LUNE_P)%LUNE_P; }
+function luneInfo(){
+  const now=new Date(), a=luneAge(now);
+  const ic=["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"][Math.round(a/LUNE_P*8)%8];
+  const toNew=LUNE_P-a, toFull=a<LUNE_P/2?LUNE_P/2-a:LUNE_P*1.5-a;
+  const nNew=new Date(now.getTime()+toNew*864e5), nFull=new Date(now.getTime()+toFull*864e5);
+  const isNew=a<1.5||a>LUNE_P-1.5, isFull=Math.abs(a-LUNE_P/2)<1.5;
+  return {ic,isNew,isFull,nNew,nFull};
+}
+function paintLune(){
+  let c=document.getElementById("lune-card"); const wl=document.getElementById("wra-list"); if(!wl) return;
+  if(!c){ c=document.createElement("div"); c.id="lune-card"; c.className="lunecard"; wl.before(c);
+    c.addEventListener("click",e=>{ const b=e.target.closest("[data-l]"); if(!b) return; const g=WRA.find(x=>x.id===b.dataset.l); if(g){ brPrev=document.querySelector(".screen.on")?.id||"s-choose"; wStartG(g); } }); }
+  const L=luneInfo(), f=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  const head = L.isNew ? "C'est la nouvelle lune : le moment de poser vos intentions." : L.isFull ? "C'est la pleine lune : le moment de faire le point et de lâcher prise." : "Prochaine nouvelle lune le "+f(L.nNew)+", prochaine pleine lune le "+f(L.nFull)+".";
+  c.innerHTML=`<div class="lunetop"><span class="luneic">${L.ic}</span><div><small>RITUELS DE LA LUNE</small><p>${head}</p></div></div>
+    <div class="row"><button type="button" class="btn ${L.isNew?"":"alt"}" data-l="m_nl">🌑 Intentions</button><button type="button" class="btn ${L.isFull?"":"alt"}" data-l="m_pl">🌕 Lâcher-prise</button></div>`;
+}
+setTimeout(paintLune,0);
 // ---------- enchaînements matin / soir ----------
 let CH=null, CW = new Date().getHours()<14 ? "matin" : "soir";
 function brDur(ex){ return ex.min ? ex.min*60 : ex.ph.reduce((a,p)=>a+p[1],0)*ex.cycles; }
