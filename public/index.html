@@ -411,6 +411,19 @@ body.adhd .why, body.adhd #s-home .focus{display:none!important}
 .ett{text-align:center;font-size:16px;line-height:1.55;margin:8px 8px 10px;min-height:5em}
 .etnext{text-align:center;color:var(--soft);font-size:13px;margin:0 0 12px}
 </style>
+<style>
+.rgcard{background:linear-gradient(135deg,color-mix(in srgb,#d9475f 16%,var(--card)),var(--card))}
+.rgprod{display:flex;gap:14px;align-items:center}
+.rgprod .rgi{flex:0 0 64px;height:64px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle,#ff9aa8,#d9475f 70%);box-shadow:0 0 22px #ff6b8166}
+.rgprod b{display:block;font:500 18px Lora,serif}.rgprod small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+.rglinks{display:grid;gap:8px;margin-top:12px}.rglinks a{text-decoration:none;text-align:center}
+.rgprog{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:6px 0 4px}
+.rgprog i{display:block;height:100%;background:linear-gradient(90deg,#ff9aa8,#d9475f);border-radius:99px}
+.rgglow{width:190px;height:190px;border-radius:50%;margin:10px auto;display:grid;place-items:center;background:radial-gradient(circle,#ffb3be 0,#e0566e 45%,transparent 72%);animation:rgp 6s ease-in-out infinite}
+.rgglow b{font:500 44px Lora,serif;color:#fff;text-shadow:0 2px 10px #0003}
+@keyframes rgp{50%{transform:scale(1.06);filter:brightness(1.08)}}
+@media (prefers-reduced-motion:reduce){.rgglow{animation:none}}
+</style>
 <style id="masc">
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap");
 :root,:root[data-palette]{--pink:#1d3f5a!important;--blush:#e1e8ee!important;--ink:#18263a!important;--line:#c5d1dc}
@@ -1396,6 +1409,63 @@ if(!seen) window.openIntro();
       <div class="shbar" aria-hidden="true"><i id="et-bar"></i></div>
       <div class="row" style="margin-top:12px"><button class="btn alt" type="button" id="et-pause">⏸ Pause</button><button class="btn alt" type="button" id="et-skip">Passer ⏭</button></div>
       <button class="btn" type="button" id="et-end" style="margin-top:8px">Terminer</button>
+    </div>
+  </section>
+  <section class="screen" id="s-rouge">
+    <button class="backbtn" type="button" id="rg-back" aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
+    <div class="k" style="font-size:13px;font-weight:600;color:var(--pink);letter-spacing:.2em;margin-top:6px">赤 · LUMIÈRE ROUGE</div>
+    <h2 class="sub-h">Le masque LED rouge</h2>
+    <div id="rg-intro">
+      <p style="margin:0 0 12px">La lumière rouge, et le proche infrarouge juste à côté, pénètrent un peu dans la peau sans la chauffer ni l'abîmer. Les chercheurs appellent ça la <b>photobiomodulation</b> : la lumière est absorbée par les cellules, qui produisent alors plus d'énergie pour se réparer.</p>
+      <div class="card"><h3 style="margin:0 0 6px">Ma régularité</h3>
+        <p class="small" id="rg-count" style="margin:0"></p>
+        <div class="rgprog"><i id="rg-bar"></i></div>
+        <p class="small" style="margin:4px 0 12px">Dans l'étude de référence, les résultats sont venus après 30 séances, à raison de 2 par semaine.</p>
+        <div class="tchips" id="rg-dur"><button type="button" data-m="10">10 min</button><button type="button" data-m="15">15 min</button><button type="button" data-m="20">20 min</button></div>
+        <button class="btn" type="button" id="rg-go" style="margin-top:12px">Lancer ma séance</button>
+        <p class="small" style="margin:8px 0 0">Réglez la durée sur celle indiquée par la notice de votre masque.</p>
+      </div>
+      <div class="card"><h3 style="margin:0 0 6px">Ce que disent les études</h3>
+        <ul class="libul">
+          <li><b>Plus de collagène, une peau plus lisse.</b> Dans un essai sur 136 volontaires, 30 séances de lumière rouge et proche infrarouge ont amélioré le teint, réduit la rugosité de la peau et augmenté la densité du collagène, mesurée par échographie. Des photos évaluées à l'aveugle confirmaient l'amélioration.<span class="etsrc">Wunsch et Matuschka, Photomedicine and Laser Surgery, 2014</span></li>
+          <li><b>Moins de rides autour des yeux.</b> Un essai sur 137 femmes de 40 à 65 ans a trouvé une diminution du volume des rides de la patte d'oie après des séances de LED rouge ou ambre.<span class="etsrc">Photobiomodulation, Photomedicine and Laser Surgery, 2023</span></li>
+          <li><b>Des effets réels mais modestes.</b> L'Académie américaine de dermatologie rappelle que les appareils pour la maison sont moins puissants que ceux des cabinets. Les résultats vont de subtils à visibles, et seulement avec une utilisation régulière.<span class="etsrc">American Academy of Dermatology</span></li>
+        </ul>
+        <p class="small" style="margin:8px 0 0">Le masque complète votre routine, il ne la remplace pas : la crème solaire, le sommeil et l'automassage restent la base.</p>
+      </div>
+      <div class="card"><h3 style="margin:0 0 6px">Comment l'utiliser</h3>
+        <ul class="libul">
+          <li><b>Peau propre et sèche.</b> Nettoyez votre visage et séchez-le bien. Pas de crème avant, sauf si la notice le permet.</li>
+          <li><b>10 à 20 minutes</b>, selon votre masque. Plus longtemps ne veut pas dire mieux.</li>
+          <li><b>2 à 5 fois par semaine</b>, pendant au moins 2 à 3 mois. C'est la régularité qui fait la différence.</li>
+          <li><b>Après :</b> votre sérum et votre crème, puis votre rituel d'automassage. Le soir, c'est le moment idéal.</li>
+        </ul>
+      </div>
+      <div class="card"><h3 style="margin:0 0 6px">Sécurité</h3>
+        <ul class="libul">
+          <li><b>Les yeux fermés, toujours.</b> Choisissez un masque avec des ouvertures pour les yeux, ou portez les lunettes fournies. Ne regardez jamais les LED en face.</li>
+          <li>Médicaments ou soins qui rendent la peau sensible à la lumière (certains antibiotiques, isotrétinoïne…), épilepsie, maladie des yeux, grossesse ou cancer de la peau : demandez l'avis de votre médecin avant.</li>
+          <li>Rougeur qui dure, maux de tête ou gêne aux yeux : arrêtez et parlez-en à un professionnel.</li>
+        </ul>
+      </div>
+      <div class="card rgcard"><h3 style="margin:0 0 10px">Bien choisir son masque</h3>
+        <ul class="libul" style="margin-bottom:12px">
+          <li>Une lumière <b>rouge autour de 630 à 660 nm</b>, idéalement avec du <b>proche infrarouge (830 à 850 nm)</b>.</li>
+          <li>Des ouvertures pour les yeux, le marquage CE et une notice claire en français.</li>
+          <li>Un masque qui épouse bien le visage : la lumière doit être proche de la peau.</li>
+        </ul>
+        <div class="rgprod"><span class="rgi" aria-hidden="true"></span><span><small>MA SÉLECTION SUR NOTINO</small><b>Silk'n, masque LED embellisseur visage</b><small>Lumière rouge, plus d'autres couleurs pour les imperfections et l'éclat. Vérifiez les longueurs d'onde sur la fiche produit.</small></span></div>
+        <div class="rglinks">
+          <a class="btn" href="https://www.notino.fr/silkn/led-masque-embellisseur-visage/" target="_blank" rel="noopener">Voir le masque sur Notino</a>
+          <a class="btn alt" href="https://www.notino.fr/masques-led/" target="_blank" rel="noopener">Comparer tous les masques LED</a>
+        </div>
+      </div>
+    </div>
+    <div id="rg-run" hidden>
+      <div class="rgglow" aria-hidden="true"><b id="rg-time"></b></div>
+      <p class="mptxt" id="rg-txt" style="min-height:4em"></p>
+      <div class="shbar" aria-hidden="true"><i id="rg-pbar"></i></div>
+      <div class="row" style="margin-top:12px"><button class="btn alt" type="button" id="rg-pause">⏸ Pause</button><button class="btn" type="button" id="rg-end">Terminer</button></div>
     </div>
   </section>
   <section class="screen" id="s-medit">
@@ -3188,6 +3258,52 @@ $("et-back").addEventListener("click",()=>{ if(ET){ etEnd(false); return; } if(!
   setTimeout(()=>{ const lex=document.getElementById("go-lex"), food=document.getElementById("go-food"), h=[...v.querySelectorAll(".plsec")][1];
     if(h){ const p=h.nextElementSibling&&h.nextElementSibling.classList.contains("plsecp")?h.nextElementSibling:h; if(lex) p.after(lex); if(lex&&food) lex.after(food); } },50);
 })();
+// ---------- lumière rouge ----------
+let RG=null, RGMIN=10;
+const RGTXT=["Fermez les yeux et relâchez la mâchoire.","Respirez lentement par le nez. Laissez la lumière faire son travail.","Détendez le front, entre les sourcils.","Profitez-en pour une pause : rien d'autre à faire.","Les épaules descendent, la langue se pose au palais."];
+function rgN(){ S.rouge=S.rouge||{}; const lim=Date.now()-90*864e5; return Object.keys(S.rouge).filter(d=>new Date(d.replace(/-/g,"/"))>=lim).length; }
+function rgPaint(){
+  const n=rgN(); $("rg-count").textContent = n ? n+" séance"+(n>1?"s":"")+" ces 3 derniers mois · objectif 30" : "Aucune séance pour l'instant · objectif 30 séances";
+  $("rg-bar").style.width=Math.min(100,Math.round(n/30*100))+"%";
+  document.querySelectorAll("#rg-dur button").forEach(b=>b.classList.toggle("on",+b.dataset.m===RGMIN));
+}
+function rgTick(){
+  if(!RG||RG.pause) return; RG.left--; const tot=RG.min*60;
+  if(RG.left<=0){ rgEnd(true); return; }
+  $("rg-time").textContent=Math.floor(RG.left/60)+":"+String(RG.left%60).padStart(2,"0");
+  $("rg-pbar").style.width=Math.round((1-RG.left/tot)*100)+"%";
+  if((tot-RG.left)%60===0) $("rg-txt").textContent=RGTXT[((tot-RG.left)/60)%RGTXT.length];
+}
+async function rgStart(){
+  RG={min:RGMIN,left:RGMIN*60,pause:false}; $("rg-intro").hidden=true; $("rg-run").hidden=false; $("rg-pause").textContent="⏸ Pause";
+  $("rg-txt").textContent="Mettez votre masque, allumez-le en mode rouge et fermez les yeux. Je vous préviens à la fin.";
+  $("rg-time").textContent=RGMIN+":00"; $("rg-pbar").style.width="0";
+  try{ if(navigator.wakeLock) RG.wl=await navigator.wakeLock.request("screen"); }catch(e){}
+  RG.timer=setInterval(rgTick,1000); window.scrollTo(0,0);
+}
+function rgEnd(done){
+  if(!RG) return; clearInterval(RG.timer); try{ RG.wl&&RG.wl.release(); }catch(e){}
+  const el=RG.min*60-RG.left; RG=null;
+  if(done||el>=300){ S.rouge=S.rouge||{}; S.rouge[adk(new Date())]=1; markAct(); save(); }
+  if(done){ try{ etBeep(); setTimeout(etBeep,700); }catch(e){} $("rg-time").textContent="✓"; $("rg-pbar").style.width="100%";
+    $("rg-txt").textContent="Séance terminée. Retirez le masque, puis sérum, crème et, si vous avez le temps, votre automassage.";
+    setTimeout(()=>{ if(!RG){ $("rg-run").hidden=true; $("rg-intro").hidden=false; rgPaint(); } },7000); return; }
+  $("rg-run").hidden=true; $("rg-intro").hidden=false; rgPaint();
+}
+(function(){
+  const v=document.getElementById("pl-visage"); if(!v) return;
+  const c=document.createElement("button"); c.type="button"; c.id="go-rouge"; c.className="card brcard"; c.style.cssText="width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer";
+  c.innerHTML='<div class="ic"><svg viewBox="-30 -30 60 60" aria-hidden="true"><defs><radialGradient id="rgG"><stop offset="0" stop-color="#ffb3be"/><stop offset="1" stop-color="#d9475f"/></radialGradient></defs><ellipse rx="16" ry="20" fill="url(#rgG)"/><g fill="#fff" opacity=".85"><circle cx="-6" cy="-6" r="1.6"/><circle cx="6" cy="-6" r="1.6"/><circle cx="0" cy="2" r="1.6"/><circle cx="-8" cy="6" r="1.6"/><circle cx="8" cy="6" r="1.6"/><circle cx="0" cy="12" r="1.6"/><circle cx="-4" cy="-13" r="1.6"/><circle cx="4" cy="-13" r="1.6"/></g></svg></div><div><div style="font-size:12px;font-weight:600;color:var(--pink);letter-spacing:.12em">赤 · NOUVEAU</div><h3 style="margin:2px 0 2px">Le masque LED rouge</h3><span class="small">Ce que dit la science, comment l\'utiliser, et un minuteur de séance</span></div>';
+  const put=()=>{ const secs=v.querySelectorAll(".plsec"); const h=document.createElement("h3"); h.className="plsec"; h.innerHTML="<span>赤</span><b>Lumière rouge</b>"; const p=document.createElement("p"); p.className="plsecp"; p.textContent="La photobiomodulation : un soin de la peau par la lumière, à faire chez soi.";
+    v.append(h,p,c); };
+  setTimeout(put,80);
+  c.addEventListener("click",()=>{ brPrev=document.querySelector(".screen.on")?.id||"s-choose"; if(!RG){ $("rg-run").hidden=true; $("rg-intro").hidden=false; } rgPaint(); show("s-rouge"); window.scrollTo(0,0); });
+})();
+$("rg-dur").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; RGMIN=+b.dataset.m; rgPaint(); });
+$("rg-go").addEventListener("click",rgStart);
+$("rg-pause").addEventListener("click",()=>{ if(!RG) return; RG.pause=!RG.pause; $("rg-pause").textContent=RG.pause?"▶ Reprendre":"⏸ Pause"; });
+$("rg-end").addEventListener("click",()=>rgEnd(false));
+$("rg-back").addEventListener("click",()=>{ if(RG){ rgEnd(false); return; } show(brPrev||"s-choose"); });
 // ---------- enchaînements matin / soir ----------
 let CH=null, CW = new Date().getHours()<14 ? "matin" : "soir";
 function brDur(ex){ return ex.min ? ex.min*60 : ex.ph.reduce((a,p)=>a+p[1],0)*ex.cycles; }
