@@ -362,7 +362,7 @@ body.adhd .why, body.adhd #s-home .focus{display:none!important}
 .cygo{display:flex;flex-wrap:wrap;gap:8px}.cygo .btn{flex:1 1 30%;margin:0;padding:10px 8px;font-size:14px}
 .cyrow{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.cyrow:last-child{border:0}
 .cyrow>span{font-size:22px;flex:0 0 30px;line-height:1.2}.cyrow small{display:block;font-size:12px;opacity:.7}.cyrow p{margin:2px 0 0;font-size:14px}.cyrow.on b{color:var(--pink)}
-#tl-box{margin:10px 0 0}#tl-vid{display:block;width:70%;margin:12px auto;border-radius:18px;box-shadow:0 6px 24px rgba(34,50,74,.2)}
+#tl-box{margin:10px 0 0}#tl-vid{display:block;width:62%;margin:12px auto;border-radius:18px;box-shadow:0 6px 24px rgba(34,50,74,.2)}
 .lunecard{background:linear-gradient(135deg,#22324A,#3c5476);color:#fff;border-radius:18px;padding:14px;margin:4px 0 12px}
 .lunetop{display:flex;gap:12px;align-items:center;margin-bottom:10px}.luneic{font-size:34px}.lunecard small{font-size:11px;font-weight:600;letter-spacing:.14em;opacity:.8}.lunecard p{margin:2px 0 0;font-size:15px;line-height:1.4}
 .lunecard .btn{margin:0}.lunecard .btn.alt{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
@@ -3011,48 +3011,94 @@ $("cy-save").addEventListener("click",()=>{ S.cyc={start:$("cy-start").value||nu
 $("cy-now").addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(!b) return; const t=document.getElementById(b.dataset.go); if(t) t.click(); });
 setTimeout(cyCard,0);
 
-// ---------- timelapse avant / après ----------
+// ---------- timelapse avant / après (format TikTok) ----------
+const TT_HANDLE=""; // ex. "@fuyuki.app" : ajouté sur la vidéo et dans la légende
+const TLM=document.title.indexOf("Fuyuki")>=0;
+const TLHOOKS = TLM ? [
+  "21 jours de routine visage japonaise",
+  "J'ai massé mon visage 5 min par jour pendant 21 jours",
+  "Ma mâchoire avant / après 21 jours",
+  "Ce que 5 minutes par jour ont changé"
+] : [
+  "21 jours d'automassage japonais",
+  "J'ai massé mon visage 5 min par jour pendant 21 jours",
+  "Ce que 21 jours de rituel ont fait à mon visage",
+  "POV : tu prends enfin 5 min pour toi"
+];
+let TLH=0;
 (function(){
   const cmp=document.getElementById("compare"); if(!cmp) return;
-  const box=document.createElement("div"); box.id="tl-box"; box.innerHTML='<button type="button" class="btn alt" id="tl-go">🎞 Créer mon timelapse</button><video id="tl-vid" playsinline controls loop hidden></video><div class="row" id="tl-save" hidden><a class="btn" id="tl-dl" style="text-align:center;text-decoration:none">Enregistrer la vidéo</a><button type="button" class="btn alt" id="tl-share">Partager</button></div>';
+  const box=document.createElement("div"); box.id="tl-box";
+  box.innerHTML='<p class="small" style="margin:0 0 6px;font-weight:600">🎬 Ma vidéo avant / après, prête pour TikTok et Reels</p>'
+   +'<p class="small" style="margin:0 0 8px">Choisissez la phrase d\'accroche :</p><div class="tchips" id="tl-hooks"></div>'
+   +'<button type="button" class="btn alt" id="tl-go" style="margin-top:10px">🎞 Créer ma vidéo</button><video id="tl-vid" playsinline controls loop hidden></video>'
+   +'<div class="row" id="tl-save" hidden><a class="btn" id="tl-dl" style="text-align:center;text-decoration:none">Enregistrer</a><button type="button" class="btn alt" id="tl-share">Partager</button></div>'
+   +'<div class="card" id="tl-cap" hidden style="margin-top:10px"><p class="small" style="margin:0 0 6px;font-weight:600">Ma légende, prête à coller</p><p class="small" id="tl-capt" style="margin:0 0 8px;white-space:pre-line"></p><button type="button" class="btn alt" id="tl-copy">Copier la légende</button>'
+   +'<p class="small" style="margin:8px 0 0">Astuce : sur TikTok, ajoutez un son tendance avant de publier, la vidéo est muette exprès. Et gardez la même lumière et le même cadrage pour toutes vos photos.</p></div>';
   cmp.after(box);
+  const paintH=()=>{ $("tl-hooks").innerHTML=TLHOOKS.map((h,k)=>`<button type="button" data-h="${k}" class="${k===TLH?"on":""}">${h}</button>`).join(""); };
+  paintH(); $("tl-hooks").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; TLH=+b.dataset.h; paintH(); });
   const sync=()=>{ box.hidden=cmp.hidden; }; sync(); new MutationObserver(sync).observe(cmp,{attributes:true,attributeFilter:["hidden"]});
 })();
+function tlCaption(n){
+  const brand=document.title.split(/[·,]/)[0].trim();
+  const tags = TLM ? "#skincarehomme #routinevisage #avantapres #glowup #massagevisage #mâchoire #selfcare"
+                   : "#glowup #automassage #massagevisage #kobido #avantapres #routinevisage #skincare #selfcare";
+  return TLHOOKS[TLH]+" ❄\n"+n+" jours, 5 minutes par jour, avec mon rituel "+brand+(TT_HANDLE?" "+TT_HANDLE:"")+".\nVous voyez la différence ?\n\n"+tags;
+}
 async function tlMake(){
   const days=PH_DAYS.filter(d=>PH[d]); if(days.length<2) return;
   const ims=await Promise.all(days.map(d=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=PH[d]; })));
   try{ await document.fonts.ready; }catch(e){}
-  const W=1080, H=1350, c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
   const cs=getComputedStyle(document.documentElement), pink=(cs.getPropertyValue("--pink")||"").trim()||"#2f5d7c";
-  const brand=document.title.split(/[·,]/)[0].trim();
-  const draw=(im,a)=>{ if(!im) return; x.globalAlpha=a; const s=Math.max(W/im.naturalWidth,H/im.naturalHeight), w=im.naturalWidth*s, h=im.naturalHeight*s; x.drawImage(im,(W-w)/2,(H-h)/2,w,h); x.globalAlpha=1; };
-  const label=(t,a)=>{ x.globalAlpha=a; x.fillStyle="rgba(255,255,255,.88)"; x.beginPath(); x.roundRect(W/2-170,H-150,340,84,42); x.fill(); x.fillStyle="#22324A"; x.textAlign="center"; x.font="italic 500 46px Lora, Georgia, serif"; x.fillText(t,W/2,H-94); x.globalAlpha=1; };
-  const HOLD=1.4, FADE=.8, END=1.8, seg=HOLD+FADE, T=days.length*seg-FADE+END;
+  const brand=document.title.split(/[·,]/)[0].trim(), last=days[days.length-1], hook=TLHOOKS[TLH];
+  const cover=(im,X,Y,w,h,z)=>{ if(!im) return; const s=Math.max(w/im.naturalWidth,h/im.naturalHeight)*(z||1), iw=im.naturalWidth*s, ih=im.naturalHeight*s; x.save(); x.beginPath(); x.rect(X,Y,w,h); x.clip(); x.drawImage(im,X+(w-iw)/2,Y+(h-ih)/2,iw,ih); x.restore(); };
+  const shade=()=>{ const g=x.createLinearGradient(0,0,0,H*.45); g.addColorStop(0,"rgba(20,28,44,.55)"); g.addColorStop(1,"rgba(20,28,44,0)"); x.fillStyle=g; x.fillRect(0,0,W,H*.45); };
+  const wrap=(t,maxw)=>{ const w=t.split(" "), L=[]; let l=""; w.forEach(m=>{ const tt=l?l+" "+m:m; if(x.measureText(tt).width>maxw&&l){ L.push(l); l=m; } else l=tt; }); if(l) L.push(l); return L; };
+  const mark=a=>{ x.globalAlpha=a*.9; x.textAlign="center"; x.fillStyle="#fff"; x.font="600 30px Montserrat, Arial, sans-serif"; x.fillText((brand.toUpperCase()+" · ROUTINE GLOW UP JAPONAISE"+(TT_HANDLE?" · "+TT_HANDLE:"")),W/2,205); x.globalAlpha=1; };
+  const counter=(d,a)=>{ x.globalAlpha=a; x.textAlign="center"; x.fillStyle="#fff"; x.shadowColor="rgba(0,0,0,.35)"; x.shadowBlur=18; x.font="italic 500 150px Lora, Georgia, serif"; x.fillText("Jour "+d,W/2,400); x.shadowBlur=0; x.globalAlpha=1; };
+  const hookBox=a=>{ x.globalAlpha=a; x.font="700 64px Montserrat, Arial, sans-serif"; const L=wrap(hook,860), lh=84, y0=400; x.textAlign="center";
+    L.forEach((l,k)=>{ const w=x.measureText(l).width+48; x.fillStyle="#fff"; x.beginPath(); x.roundRect(W/2-w/2,y0+k*lh-62,w,78,16); x.fill(); x.fillStyle="#22324A"; x.fillText(l,W/2,y0+k*lh); }); x.globalAlpha=1; };
+  const INTRO=2.6, SEG=1.35, CMP=3.0, END=2.6, nseg=days.length, T=INTRO+nseg*SEG+CMP+END;
   const frame=t=>{ x.fillStyle="#EAF2F9"; x.fillRect(0,0,W,H);
-    const k=Math.min(days.length-1,Math.floor(t/seg)), u=t-k*seg;
-    if(t<days.length*seg-FADE){ draw(ims[k],1); if(u>HOLD && k<days.length-1){ const a=(u-HOLD)/FADE; draw(ims[k+1],a); label("Jour "+days[k+1],a); label("Jour "+days[k],1-a); } else label("Jour "+days[k],1); }
-    else { const e=(t-(days.length*seg-FADE))/END; draw(ims[days.length-1],1); x.fillStyle="rgba(234,242,249,"+Math.min(.92,e*1.6)+")"; x.fillRect(0,0,W,H);
-      x.globalAlpha=Math.min(1,e*2); x.textAlign="center"; x.fillStyle=pink; x.font="600 34px Montserrat, Arial, sans-serif"; x.fillText("MON GLOW UP · "+days[days.length-1]+" JOURS",W/2,H/2-40);
-      x.fillStyle="#22324A"; x.font="italic 500 110px Lora, Georgia, serif"; x.fillText(brand,W/2,H/2+90); x.globalAlpha=1; } };
+    if(t<INTRO){ cover(ims[0],0,0,W,H,1+t*.02); shade(); mark(1); hookBox(Math.min(1,t*4)); return; }
+    let u=t-INTRO;
+    if(u<nseg*SEG){ const k=Math.floor(u/SEG), v=u-k*SEG; cover(ims[k],0,0,W,H,1.02+v*.05); shade(); mark(1); counter(days[k],1);
+      if(v<.14){ x.fillStyle="rgba(255,255,255,"+(1-v/.14)*.85+")"; x.fillRect(0,0,W,H); } return; }
+    u-=nseg*SEG;
+    if(u<CMP){ cover(ims[0],0,0,W/2,H,1); cover(ims[nseg-1],W/2,0,W/2,H,1); shade(); x.fillStyle="#fff"; x.fillRect(W/2-3,0,6,H); mark(1);
+      x.textAlign="center"; x.fillStyle="#fff"; x.shadowColor="rgba(0,0,0,.35)"; x.shadowBlur=16; x.font="italic 500 92px Lora, Georgia, serif"; x.fillText("Jour "+days[0],W/4,400); x.fillText("Jour "+last,W*3/4,400); x.shadowBlur=0;
+      const a=Math.min(1,u*3); x.globalAlpha=a; x.font="700 56px Montserrat, Arial, sans-serif"; const q="Tu vois la différence ?", w=x.measureText(q).width+52; x.fillStyle=pink; x.beginPath(); x.roundRect(W/2-w/2,500,w,84,18); x.fill(); x.fillStyle="#fff"; x.fillText(q,W/2,560); x.globalAlpha=1; return; }
+    u-=CMP; const e=Math.min(1,u*2.2);
+    cover(ims[nseg-1],0,0,W,H,1.04); x.fillStyle="rgba(234,242,249,"+(.93*e)+")"; x.fillRect(0,0,W,H);
+    x.globalAlpha=e; x.textAlign="center"; x.fillStyle=pink; x.font="600 36px Montserrat, Arial, sans-serif"; x.fillText(last+" JOURS · 5 MIN PAR JOUR",W/2,H/2-190);
+    x.fillStyle="#22324A"; x.font="italic 500 150px Lora, Georgia, serif"; x.fillText(brand,W/2,H/2-20);
+    x.font="500 44px Montserrat, Arial, sans-serif"; x.fillText("Le rituel japonais que je fais chaque jour",W/2,H/2+70);
+    x.fillStyle=pink; x.font="700 46px Montserrat, Arial, sans-serif"; x.fillText(TT_HANDLE?"Suis "+TT_HANDLE:"Fais-le avec moi ✨",W/2,H/2+170); x.globalAlpha=1; };
   const types=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];
   const mime=(window.MediaRecorder&&types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)))||null;
   if(!mime || !c.captureStream) throw new Error("rec");
-  const rec=new MediaRecorder(c.captureStream(30),{mimeType:mime, videoBitsPerSecond:6e6}), chunks=[];
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:mime, videoBitsPerSecond:8e6}), chunks=[];
   rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
   const done=new Promise(r=>rec.onstop=r);
   frame(0); rec.start(250); const t0=performance.now();
   await new Promise(r=>{ const loop=()=>{ const t=(performance.now()-t0)/1000; frame(Math.min(t,T)); if(t<T) requestAnimationFrame(loop); else r(); }; requestAnimationFrame(loop); });
   rec.stop(); await done;
+  window.__tlFrame=frame; window.__tlT=T; window.__tlC=c;
   return new Blob(chunks,{type:mime.split(";")[0]});
 }
 $("tl-go").addEventListener("click",async()=>{
-  const b=$("tl-go"); b.disabled=true; b.textContent="Création de la vidéo…";
+  const b=$("tl-go"); b.disabled=true; b.textContent="Création de la vidéo… (15 s)";
   try{ const bl=await tlMake(); if(!bl) throw 0; const u=URL.createObjectURL(bl), ext=bl.type.indexOf("mp4")>=0?"mp4":"webm";
-    $("tl-vid").src=u; $("tl-vid").hidden=false; $("tl-vid").play().catch(()=>{}); $("tl-dl").href=u; $("tl-dl").download="mon-glow-up."+ext; $("tl-save").hidden=false;
-    $("tl-share").hidden=!navigator.canShare; $("tl-share").onclick=async()=>{ try{ const fl=new File([bl],"mon-glow-up."+ext,{type:bl.type}); if(navigator.canShare({files:[fl]})) await navigator.share({files:[fl]}); }catch(e){} }; }
+    const n=PH_DAYS.filter(d=>PH[d]).slice(-1)[0];
+    $("tl-vid").src=u; $("tl-vid").hidden=false; $("tl-vid").play().catch(()=>{}); $("tl-dl").href=u; $("tl-dl").download="mon-glow-up-"+n+"-jours."+ext; $("tl-save").hidden=false;
+    $("tl-capt").textContent=tlCaption(n); $("tl-cap").hidden=false;
+    $("tl-share").hidden=!navigator.canShare; $("tl-share").onclick=async()=>{ try{ const fl=new File([bl],"mon-glow-up."+ext,{type:bl.type}); if(navigator.canShare({files:[fl]})) await navigator.share({files:[fl], text:tlCaption(n)}); }catch(e){} }; }
   catch(e){ alert("Votre téléphone ne permet pas de créer la vidéo ici. Essayez depuis Chrome ou Safari à jour."); }
-  b.disabled=false; b.textContent="🎞 Recréer mon timelapse";
+  b.disabled=false; b.textContent="🎞 Recréer ma vidéo";
 });
+$("tl-copy")?.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText($("tl-capt").textContent); $("tl-copy").textContent="Copié ✓"; setTimeout(()=>$("tl-copy").textContent="Copier la légende",1800); }catch(e){} });
 
 // ---------- rituels de la lune ----------
 const LUNE_REF=Date.UTC(2000,0,6,18,14), LUNE_P=29.530588853;
