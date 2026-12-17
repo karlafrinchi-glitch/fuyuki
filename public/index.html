@@ -379,6 +379,17 @@ body.adhd .why, body.adhd #s-home .focus{display:none!important}
 .sprule b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}.sprule span{font-size:14px}
 .spbanner{display:flex;align-items:center;gap:12px}.spic{font-size:26px}.spbt{flex:1;display:flex;flex-direction:column;cursor:pointer}.spbt small{opacity:.75;text-decoration:underline}
 </style>
+<style>
+.fdck{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;cursor:pointer}
+.fdck span{font-size:20px}.fdck.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.fdmeal{margin:6px 0 0;font-size:15px}.fdmeal span{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.fdg button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.fdc{background:var(--card,#fff);border-radius:16px;margin:0 0 8px;box-shadow:0 2px 10px rgba(34,50,74,.08);overflow:hidden}
+.fdc summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none}.fdc summary::-webkit-details-marker{display:none}
+.fdi{font-size:22px;flex:0 0 28px;text-align:center}.fdc.moins{border-left:4px solid var(--pink)}
+.fdb{padding:0 14px 12px}.fdb p{margin:0 0 8px;font-size:15px;line-height:1.5}
+.fda{background:rgba(234,242,249,.7);border-radius:12px;padding:10px 12px}.fda span{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:2px}
+</style>
 <style id="masc">
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap");
 :root,:root[data-palette]{--pink:#1d3f5a!important;--blush:#e1e8ee!important;--ink:#18263a!important;--line:#c5d1dc}
@@ -1298,6 +1309,21 @@ if(!seen) window.openIntro();
       <div class="sprule"><b>À séparer</b><span>Fer, zinc et calcium se gênent entre eux : espacez-les de 2 heures. Le thé et le café freinent l'absorption du fer.</span></div>
     </div>
     <p class="small" style="text-align:center">Ces conseils sont généraux. Suivez d'abord la notice de votre complément et l'avis de votre médecin ou pharmacien, surtout si vous êtes enceinte, allaitez ou prenez un traitement.</p>
+  </section>
+  <section class="screen" id="s-food">
+    <button class="backbtn" type="button" id="fd-back" aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
+    <div class="k" style="font-size:13px;font-weight:600;color:var(--pink);letter-spacing:.2em;margin-top:6px">食 · MANGE TA SKINCARE</div>
+    <h2 class="sub-h">Mange ta skincare</h2>
+    <p style="margin:0 0 12px">Votre peau se renouvelle en continu, avec ce que vous mangez. Ce que vous mettez dans votre assiette compte autant que ce que vous mettez sur votre visage.</p>
+    <div class="card"><h3 style="margin:0 0 4px">Mes 5 du jour</h3><p class="small" style="margin:0 0 10px">Cochez au fil de la journée.</p><div id="fd-check"><button type="button" class="fdck" data-k="eau"><span>💧</span>Bu mon eau</button><button type="button" class="fdck" data-k="color"><span>🥕</span>Un fruit ou légume coloré à chaque repas</button><button type="button" class="fdck" data-k="omega"><span>🐟</span>Une source d'oméga-3</button><button type="button" class="fdck" data-k="prot"><span>🥚</span>Des protéines à chaque repas</button><button type="button" class="fdck" data-k="ferm"><span>🥬</span>Un aliment fermenté</button></div><p class="small" id="fd-score" style="margin:8px 0 0"></p></div>
+    <div class="card fdday"><div class="k" style="font-size:12px;font-weight:600;color:var(--pink);letter-spacing:.14em">MON ASSIETTE GLOW DU JOUR</div><div id="fd-day"></div><button type="button" class="btn alt" id="fd-other" style="margin-top:8px">Une autre idée</button></div>
+    <h3 style="margin:14px 0 8px">Mon objectif peau</h3>
+    <div class="tchips fdg" id="fd-g"><button type="button" data-g="tous" class=on>Tout</button><button type="button" data-g="eclat">Éclat</button><button type="button" data-g="imperf">Imperfections</button><button type="button" data-g="seche">Peau sèche</button><button type="button" data-g="age">Anti-âge</button><button type="button" data-g="gonfle">Gonflement</button></div>
+    <h3 style="margin:14px 0 8px">Ce qui nourrit la peau</h3>
+    <div id="fd-plus"><details class="fdc plus" data-g="eclat seche gonfle"><summary><span class=fdi>💧</span><b>L'eau, et les aliments qui en contiennent</b></summary><div class="fdb"><p>Une peau bien hydratée de l'intérieur paraît plus lisse et plus repulpée. Les aliments riches en eau comptent aussi.</p><p class="fda"><span>Dans votre assiette</span>Concombre, pastèque, melon, courgette, soupes, thé et infusions.</p></div></details><details class="fdc plus" data-g="seche imperf age"><summary><span class=fdi>🐟</span><b>Les oméga-3</b></summary><div class="fdb"><p>Ces bons gras renforcent la barrière de la peau, qui garde mieux son eau, et calment l'inflammation.</p><p class="fda"><span>Dans votre assiette</span>Sardines, maquereau, saumon, noix, graines de lin ou de chia moulues, huile de colza.</p></div></details><details class="fdc plus" data-g="eclat age"><summary><span class=fdi>🍊</span><b>La vitamine C</b></summary><div class="fdb"><p>Le corps en a besoin pour fabriquer son collagène. C'est aussi un antioxydant qui aide le teint à rester lumineux.</p><p class="fda"><span>Dans votre assiette</span>Kiwi, poivron, agrumes, fraises, persil, brocoli. Crus de préférence, car la cuisson en détruit une partie.</p></div></details><details class="fdc plus" data-g="eclat age"><summary><span class=fdi>🥕</span><b>Les caroténoïdes</b></summary><div class="fdb"><p>Ces pigments orange et rouges donnent un teint plus chaud et protègent un peu la peau du stress lié au soleil. Ils ne remplacent jamais la crème solaire.</p><p class="fda"><span>Dans votre assiette</span>Carotte, patate douce, potiron, tomate cuite, mangue, abricot. Avec un filet d'huile, ils passent mieux.</p></div></details><details class="fdc plus" data-g="imperf"><summary><span class=fdi>🎃</span><b>Le zinc</b></summary><div class="fdb"><p>Il participe à la réparation de la peau et à la régulation du sébum. Un manque est souvent observé chez les personnes qui ont des imperfections.</p><p class="fda"><span>Dans votre assiette</span>Graines de courge, huîtres et fruits de mer, lentilles, pois chiches, viande, œufs.</p></div></details><details class="fdc plus" data-g="age eclat"><summary><span class=fdi>🥚</span><b>Les protéines</b></summary><div class="fdb"><p>Le collagène est une protéine : votre peau a besoin d'acides aminés chaque jour pour le fabriquer.</p><p class="fda"><span>Dans votre assiette</span>Œufs, poisson, volaille, tofu, légumineuses, yaourt. Un peu à chaque repas.</p></div></details><details class="fdc plus" data-g="age eclat"><summary><span class=fdi>🫐</span><b>Les polyphénols</b></summary><div class="fdb"><p>Ces antioxydants des plantes protègent les cellules de la peau du stress oxydatif, celui qui accélère le vieillissement.</p><p class="fda"><span>Dans votre assiette</span>Fruits rouges, thé vert, cacao ou chocolat noir à 70 % et plus, olives, raisin noir.</p></div></details><details class="fdc plus" data-g="imperf eclat"><summary><span class=fdi>🥬</span><b>Les aliments fermentés</b></summary><div class="fdb"><p>Ils nourrissent le microbiote de l'intestin. Les chercheurs parlent d'un axe intestin-peau : un intestin en équilibre se reflète souvent sur la peau.</p><p class="fda"><span>Dans votre assiette</span>Yaourt nature, kéfir, kimchi, choucroute crue, miso, kombucha peu sucré.</p></div></details><details class="fdc plus" data-g="seche age"><summary><span class=fdi>🥑</span><b>La vitamine E et les bons gras</b></summary><div class="fdb"><p>La vitamine E protège les membranes des cellules et aide la peau à rester souple.</p><p class="fda"><span>Dans votre assiette</span>Amandes, noisettes, graines de tournesol, avocat, huile d'olive.</p></div></details></div>
+    <h3 style="margin:14px 0 8px">À limiter</h3>
+    <div id="fd-moins"><details class="fdc moins" data-g="imperf age"><summary><span class=fdi>⚠️</span><b>Les sucres rapides</b></summary><div class="fdb"><p>Un régime riche en sucres rapides est lié à plus d'imperfections. Le sucre favorise aussi la glycation, qui rigidifie le collagène.</p><p class="fda"><span>À la place</span>Préférez les céréales complètes, et associez le sucré à des fibres ou des protéines.</p></div></details><details class="fdc moins" data-g="imperf"><summary><span class=fdi>⚠️</span><b>Le lait, pour certaines peaux</b></summary><div class="fdb"><p>Chez certaines personnes, surtout avec le lait écrémé, les produits laitiers sont liés à davantage d'imperfections. Ce n'est pas le cas pour tout le monde.</p><p class="fda"><span>À la place</span>Essayez 3 semaines sans lait de vache et observez votre peau dans votre journal.</p></div></details><details class="fdc moins" data-g="seche gonfle eclat"><summary><span class=fdi>⚠️</span><b>L'alcool</b></summary><div class="fdb"><p>Il déshydrate, dilate les petits vaisseaux et fatigue le teint, surtout le lendemain.</p><p class="fda"><span>À la place</span>Un grand verre d'eau pour chaque verre d'alcool.</p></div></details><details class="fdc moins" data-g="gonfle"><summary><span class=fdi>⚠️</span><b>L'excès de sel</b></summary><div class="fdb"><p>Il fait retenir l'eau, et le visage gonfle, surtout au réveil.</p><p class="fda"><span>À la place</span>Moins de plats préparés et de charcuterie, plus d'épices et d'herbes.</p></div></details></div>
+    <p class="small" style="text-align:center">Des conseils généraux, pas un régime : mangez varié, à votre faim. En cas d'acné marquée, d'eczéma ou d'allergie alimentaire, parlez-en à un médecin ou un dermatologue.</p>
   </section>
   <section class="screen" id="s-medit">
     <button class="backbtn" type="button" data-back aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
@@ -2990,6 +3016,33 @@ $("sp-list").addEventListener("click",e=>{ const a=e.target.closest("[data-a]"),
   else if(a.dataset.a==="edit") spForm(true,x);
   else if(a.dataset.a==="del"){ if(confirm("Supprimer "+x.n+" ?")){ P.list=P.list.filter(y=>y!==x); save(); paintSupp(); } } });
 setTimeout(spBanner,0); setInterval(()=>{ if(!document.hidden) spBanner(); },60000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) spBanner(); });
+
+// ---------- mange ta skincare ----------
+const FDDAY=[["Yaourt nature, kiwi, graines de courge et noix", "Salade de lentilles, carottes râpées, huile de colza, persil", "Soupe de potiron et œufs mollets", "Carré de chocolat noir et thé vert"], ["Porridge d'avoine, fruits rouges et graines de lin", "Saumon, patate douce rôtie, brocoli", "Omelette aux herbes et salade de tomates", "Une poignée d'amandes et une clémentine"], ["Tartine complète, avocat, œuf", "Bol de riz complet, tofu, kimchi, concombre", "Sardines, quinoa et poivrons grillés", "Kéfir et quelques fraises"], ["Fromage blanc, mangue et noisettes", "Pois chiches rôtis, légumes du soleil, huile d'olive", "Velouté de carottes au gingembre et pain complet", "Thé vert et 2 carrés de chocolat noir"], ["Smoothie kiwi, épinards, yaourt et graines de chia", "Maquereau, salade de pommes de terre et cornichons", "Curry de lentilles corail au lait de coco", "Une pomme et une poignée de noix"]];
+let FDOFF=0;
+function fdS(){ S.food=S.food||{}; return S.food; }
+function paintFood(){
+  const k=adk(new Date()), F=fdS(), T=F[k]||[];
+  document.querySelectorAll("#fd-check .fdck").forEach(b=>b.classList.toggle("on",T.includes(b.dataset.k)));
+  $("fd-score").textContent = T.length>=5 ? "Les 5 cochés aujourd'hui : votre peau vous dit merci." : T.length+" sur 5 aujourd'hui.";
+  const n=Math.floor(Date.now()/864e5), d=FDDAY[(n+FDOFF)%FDDAY.length], L=["Petit-déjeuner","Déjeuner","Dîner","Collation"];
+  $("fd-day").innerHTML=d.map((t,i)=>`<p class="fdmeal"><span>${L[i]}</span>${t}</p>`).join("");
+}
+function fdGoal(g){
+  document.querySelectorAll("#fd-g button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));
+  document.querySelectorAll("#s-food .fdc").forEach(c=>{ const ok=g==="tous"||c.dataset.g.split(" ").includes(g); c.hidden=!ok; if(g!=="tous" && ok && c.classList.contains("plus")) c.open=false; });
+}
+(function(){
+  const v=document.getElementById("pl-visage"); if(!v) return;
+  const c=document.createElement("button"); c.type="button"; c.id="go-food"; c.className="card brcard"; c.style.cssText="width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer";
+  c.innerHTML='<div class="ic" style="font-size:26px;display:grid;place-items:center">🥗</div><div><div style="font-size:12px;font-weight:600;color:var(--pink);letter-spacing:.12em">食 · NOUVEAU</div><h3 style="margin:2px 0 2px">Mange ta skincare</h3><span class="small">Ce que votre peau aime trouver dans votre assiette</span></div>';
+  v.append(c); c.addEventListener("click",()=>{ brPrev=document.querySelector(".screen.on")?.id||"s-choose"; FDOFF=0; fdGoal("tous"); paintFood(); show("s-food"); window.scrollTo(0,0); });
+})();
+$("fd-back").addEventListener("click",()=>show(brPrev||"s-choose"));
+$("fd-other").addEventListener("click",()=>{ FDOFF++; paintFood(); });
+$("fd-g").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) fdGoal(b.dataset.g); });
+$("fd-check").addEventListener("click",e=>{ const b=e.target.closest(".fdck"); if(!b) return; const F=fdS(), k=adk(new Date()), T=F[k]=F[k]||[]; const i=T.indexOf(b.dataset.k); if(i<0) T.push(b.dataset.k); else T.splice(i,1);
+  Object.keys(F).forEach(d=>{ if((new Date()-new Date(d.replace(/-/g,"/")))>60*864e5) delete F[d]; }); save(); paintFood(); });
 // ---------- enchaînements matin / soir ----------
 let CH=null, CW = new Date().getHours()<14 ? "matin" : "soir";
 function brDur(ex){ return ex.min ? ex.min*60 : ex.ph.reduce((a,p)=>a+p[1],0)*ex.cycles; }
