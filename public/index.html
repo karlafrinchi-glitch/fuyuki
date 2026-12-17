@@ -390,6 +390,27 @@ body.adhd .why, body.adhd #s-home .focus{display:none!important}
 .fdb{padding:0 14px 12px}.fdb p{margin:0 0 8px;font-size:15px;line-height:1.5}
 .fda{background:rgba(234,242,249,.7);border-radius:12px;padding:10px 12px}.fda span{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:2px}
 </style>
+<style>
+.plsec{display:flex;align-items:baseline;gap:10px;margin:22px 2px 4px;padding-top:4px;border-top:1px solid var(--line)}
+.plsec:first-of-type{border-top:0;margin-top:8px}
+.plsec span{font:500 15px 'Noto Sans JP',serif;color:var(--pink)}
+.plsec b{font:500 22px Lora,serif;color:var(--ink)}
+.plsec+.plsecp{margin:0 2px 10px;color:var(--soft);font-size:14px}
+.etpick{display:grid;gap:10px;margin:0 0 14px}
+.etpick button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.etpick .eic{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--pink) 12%,var(--card))}
+.etpick b{display:block;font:500 19px Lora,serif}.etpick small{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:2px}
+.etpick em{font-style:normal;font-size:12px;font-weight:600;color:var(--pink);letter-spacing:.1em}
+.etlist{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--soft)}.etlist li{margin:0 0 3px}
+.etwhy h4{margin:12px 0 4px;font-size:13px;letter-spacing:.14em;color:var(--pink)}
+.etsrc{font-size:12px;color:var(--soft);display:block;margin-top:2px}
+.etring{width:190px;height:190px;border-radius:50%;margin:8px auto 4px;display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p,0)*1turn),color-mix(in srgb,var(--ink) 9%,transparent) 0)}
+.etring div{width:162px;height:162px;border-radius:50%;background:var(--bg,#fff);display:grid;place-items:center;text-align:center}
+.etring b{font:500 46px Lora,serif;line-height:1}.etring small{display:block;font-size:12px;color:var(--soft);letter-spacing:.12em;margin-top:4px}
+.etn{text-align:center;font:500 22px Lora,serif;margin:8px 0 0}
+.ett{text-align:center;font-size:16px;line-height:1.55;margin:8px 8px 10px;min-height:5em}
+.etnext{text-align:center;color:var(--soft);font-size:13px;margin:0 0 12px}
+</style>
 <style id="masc">
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap");
 :root,:root[data-palette]{--pink:#1d3f5a!important;--blush:#e1e8ee!important;--ink:#18263a!important;--line:#c5d1dc}
@@ -1324,6 +1345,58 @@ if(!seen) window.openIntro();
     <h3 style="margin:14px 0 8px">À limiter</h3>
     <div id="fd-moins"><details class="fdc moins" data-g="imperf age"><summary><span class=fdi>⚠️</span><b>Les sucres rapides</b></summary><div class="fdb"><p>Un régime riche en sucres rapides est lié à plus d'imperfections. Le sucre favorise aussi la glycation, qui rigidifie le collagène.</p><p class="fda"><span>À la place</span>Préférez les céréales complètes, et associez le sucré à des fibres ou des protéines.</p></div></details><details class="fdc moins" data-g="imperf"><summary><span class=fdi>⚠️</span><b>Le lait, pour certaines peaux</b></summary><div class="fdb"><p>Chez certaines personnes, surtout avec le lait écrémé, les produits laitiers sont liés à davantage d'imperfections. Ce n'est pas le cas pour tout le monde.</p><p class="fda"><span>À la place</span>Essayez 3 semaines sans lait de vache et observez votre peau dans votre journal.</p></div></details><details class="fdc moins" data-g="seche gonfle eclat"><summary><span class=fdi>⚠️</span><b>L'alcool</b></summary><div class="fdb"><p>Il déshydrate, dilate les petits vaisseaux et fatigue le teint, surtout le lendemain.</p><p class="fda"><span>À la place</span>Un grand verre d'eau pour chaque verre d'alcool.</p></div></details><details class="fdc moins" data-g="gonfle"><summary><span class=fdi>⚠️</span><b>L'excès de sel</b></summary><div class="fdb"><p>Il fait retenir l'eau, et le visage gonfle, surtout au réveil.</p><p class="fda"><span>À la place</span>Moins de plats préparés et de charcuterie, plus d'épices et d'herbes.</p></div></details></div>
     <p class="small" style="text-align:center">Des conseils généraux, pas un régime : mangez varié, à votre faim. En cas d'acné marquée, d'eczéma ou d'allergie alimentaire, parlez-en à un médecin ou un dermatologue.</p>
+  </section>
+  <section class="screen" id="s-etir">
+    <button class="backbtn" type="button" id="et-back" aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
+    <div class="k" style="font-size:13px;font-weight:600;color:var(--pink);letter-spacing:.2em;margin-top:6px">伸 · ÉTIREMENTS</div>
+    <h2 class="sub-h">S'étirer, matin et soir</h2>
+    <div id="et-intro">
+      <p style="margin:0 0 12px">Quelques minutes, sans matériel, guidées étape par étape. Le matin pour réveiller le corps en douceur, le soir pour relâcher la journée et préparer le sommeil.</p>
+      <div class="etpick">
+        <button type="button" class="card" data-et="matin"><span class="eic">☀</span><span><em>MATIN · 5 MIN</em><b>Réveil en douceur</b><small>Au lit puis debout, pour déverrouiller le corps sans le brusquer.</small></span></button>
+        <button type="button" class="card" data-et="soir"><span class="eic">☾</span><span><em>SOIR · 9 MIN</em><b>Fin de journée</b><small>Au sol ou sur le lit, des postures tenues plus longtemps pour préparer le sommeil.</small></span></button>
+      </div>
+      <div class="card etwhy"><h3 style="margin:0 0 4px">Pourquoi s'étirer</h3>
+        <h4>CE QUE ÇA FAIT AU CORPS</h4>
+        <ul class="libul">
+          <li><b>Plus de mobilité, tout de suite.</b> S'étirer assouplit les muscles et les tendons : on gagne de l'amplitude dans les mouvements, un effet qui dure environ une demi-heure. Avec la régularité, la souplesse progresse durablement.<span class="etsrc">Behm et al., Applied Physiology, Nutrition, and Metabolism, 2016</span></li>
+          <li><b>Des vaisseaux plus souples.</b> Dans une étude, des étirements des jambes tenus 45 secondes, 5 fois par semaine pendant 12 semaines, ont rendu les artères plus souples et plus capables de se dilater, même dans les bras.<span class="etsrc">Bisconti et al., Journal of Physiology, 2020</span></li>
+          <li><b>Moins de douleurs.</b> Des salariés qui s'étiraient 10 minutes par jour pendant 3 mois avaient moins de douleurs dans le corps que ceux qui ne le faisaient pas.<span class="etsrc">Montero-Marín et al., Atención Primaria, 2013</span></li>
+          <li><b>Le réveil naturel.</b> Le grand étirement du matin, en bâillant, est un réflexe que partagent la plupart des animaux : il remet les muscles en tension et relance la circulation après des heures immobiles.</li>
+        </ul>
+        <h4>CE QUE ÇA FAIT AU MENTAL</h4>
+        <ul class="libul">
+          <li><b>Moins d'anxiété.</b> Dans la même étude sur 134 salariés, 10 minutes d'étirements par jour ont fait baisser l'anxiété et l'épuisement, et augmenté la vitalité et le moral.<span class="etsrc">Montero-Marín et al., Atención Primaria, 2013</span></li>
+          <li><b>Un meilleur sommeil.</b> Chez des personnes souffrant d'insomnie chronique, 4 mois d'étirements ont amélioré le sommeil : endormissement plus rapide, moins de réveils dans la nuit, et une meilleure humeur.<span class="etsrc">D'Aurea et al., Brazilian Journal of Psychiatry, 2019</span></li>
+          <li><b>Le corps passe en mode repos.</b> Des postures lentes avec une longue expiration aident le système nerveux à quitter le mode « alerte » pour le mode « récupération ». C'est pour ça que la routine du soir est plus lente.</li>
+          <li><b>Revenir dans son corps.</b> Pendant quelques minutes, l'attention quitte les écrans et les pensées pour se poser sur les sensations. C'est déjà une pause pour la tête.</li>
+        </ul>
+        <p class="small" style="margin:10px 0 0">Ces études portent sur des programmes réguliers, sur plusieurs semaines. C'est la régularité qui compte, plus que l'intensité.</p>
+      </div>
+      <div class="card"><h3 style="margin:0 0 6px">Les règles d'or</h3>
+        <ul class="libul">
+          <li><b>Jamais de douleur.</b> On cherche une tension agréable, pas une brûlure. Si ça fait mal, on recule.</li>
+          <li><b>Pas d'à-coups.</b> On s'installe dans la posture et on la laisse faire son effet.</li>
+          <li><b>On respire.</b> Si vous bloquez votre souffle, c'est que vous allez trop loin.</li>
+          <li><b>Le matin, en douceur.</b> Les muscles sont encore froids : on ne cherche pas l'amplitude maximale.</li>
+          <li>Douleur au dos ou aux articulations, blessure récente, grossesse : adaptez les postures ou demandez l'avis de votre médecin ou kiné.</li>
+        </ul>
+      </div>
+      <div class="card"><h3 style="margin:0 0 6px">Au programme</h3>
+        <p class="small" style="margin:0"><b>☀ Réveil en douceur</b></p><ol class="etlist"><li>Le grand étirement</li><li>Genoux contre la poitrine</li><li>Torsion allongée (2 côtés)</li><li>Rouler les épaules</li><li>La nuque (2 côtés)</li><li>L'étirement latéral (2 côtés)</li><li>L'enroulement</li><li>Ouvrir le cœur</li></ol>
+        <p class="small" style="margin:10px 0 0"><b>☾ Fin de journée</b></p><ol class="etlist"><li>La posture de l'enfant</li><li>Le chat et la vache</li><li>L'arrière des cuisses (2 côtés)</li><li>Le papillon allongé</li><li>Torsion allongée (2 côtés)</li><li>Nuque et mâchoire</li><li>Les jambes contre le mur</li><li>Le souffle du soir</li></ol>
+      </div>
+    </div>
+    <div id="et-run" hidden>
+      <p class="small" id="et-k" style="text-align:center;margin:4px 0 0;letter-spacing:.12em;font-weight:600;color:var(--pink)"></p>
+      <div class="etring" id="et-ring"><div><span><b id="et-sec"></b><small>SECONDES</small></span></div></div>
+      <p class="etn" id="et-n"></p>
+      <p class="ett" id="et-t"></p>
+      <p class="etnext" id="et-nx"></p>
+      <div class="shbar" aria-hidden="true"><i id="et-bar"></i></div>
+      <div class="row" style="margin-top:12px"><button class="btn alt" type="button" id="et-pause">⏸ Pause</button><button class="btn alt" type="button" id="et-skip">Passer ⏭</button></div>
+      <button class="btn" type="button" id="et-end" style="margin-top:8px">Terminer</button>
+    </div>
   </section>
   <section class="screen" id="s-medit">
     <button class="backbtn" type="button" data-back aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
@@ -3043,6 +3116,78 @@ $("fd-other").addEventListener("click",()=>{ FDOFF++; paintFood(); });
 $("fd-g").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) fdGoal(b.dataset.g); });
 $("fd-check").addEventListener("click",e=>{ const b=e.target.closest(".fdck"); if(!b) return; const F=fdS(), k=adk(new Date()), T=F[k]=F[k]||[]; const i=T.indexOf(b.dataset.k); if(i<0) T.push(b.dataset.k); else T.splice(i,1);
   Object.keys(F).forEach(d=>{ if((new Date()-new Date(d.replace(/-/g,"/")))>60*864e5) delete F[d]; }); save(); paintFood(); });
+// ---------- étirements ----------
+const ETR = {"matin": {"n": "Réveil en douceur", "ic": "☀", "sub": "Au lit puis debout, pour déverrouiller le corps sans le brusquer.", "steps": [{"n": "Le grand étirement", "d": 30, "t": "Encore allongé·e, bras au-dessus de la tête. Poussez les talons loin, les doigts loin. Bâillez si ça vient, comme un chat au réveil."}, {"n": "Genoux contre la poitrine", "d": 40, "t": "Ramenez les deux genoux sur la poitrine et entourez-les de vos bras. Bercez-vous doucement de droite à gauche : le bas du dos se détend."}, {"n": "Torsion allongée · côté droit", "d": 30, "t": "Genoux pliés, laissez-les tomber d'un côté, les épaules restent au sol. Tournez la tête de l'autre côté et respirez dans le ventre."}, {"n": "Torsion allongée · côté gauche", "d": 30, "t": "Et maintenant de l'autre côté, avec la même douceur."}, {"n": "Rouler les épaules", "d": 30, "t": "Assis·e au bord du lit. Faites de grands cercles lents avec les épaules vers l'arrière : montez vers les oreilles, ouvrez, descendez."}, {"n": "La nuque · côté droit", "d": 20, "t": "Inclinez l'oreille vers l'épaule, sans forcer. Laissez le poids de la tête faire le travail. Relâchez la mâchoire."}, {"n": "La nuque · côté gauche", "d": 20, "t": "Et maintenant de l'autre côté, avec la même douceur."}, {"n": "L'étirement latéral · côté droit", "d": 20, "t": "Debout, un bras vers le ciel. Penchez-vous doucement de l'autre côté et sentez tout le flanc s'ouvrir, de la hanche aux doigts."}, {"n": "L'étirement latéral · côté gauche", "d": 20, "t": "Et maintenant de l'autre côté, avec la même douceur."}, {"n": "L'enroulement", "d": 40, "t": "Genoux souples, laissez tomber la tête et les bras vers le sol, comme une poupée de chiffon. Remontez très lentement, vertèbre après vertèbre, la tête en dernier."}, {"n": "Ouvrir le cœur", "d": 30, "t": "Croisez les mains dans le dos, tirez-les vers le bas et ouvrez la poitrine. Regardez un peu vers le haut et prenez trois grandes inspirations."}], "min": 5}, "soir": {"n": "Fin de journée", "ic": "☾", "sub": "Au sol ou sur le lit, des postures tenues plus longtemps pour préparer le sommeil.", "steps": [{"n": "La posture de l'enfant", "d": 60, "t": "À genoux, fesses vers les talons, front posé au sol ou sur un coussin, bras devant ou le long du corps. Respirez dans le dos."}, {"n": "Le chat et la vache", "d": 45, "t": "À quatre pattes. En inspirant, creusez le dos et levez le regard. En expirant, arrondissez le dos et rentrez le menton. Très lentement."}, {"n": "L'arrière des cuisses · côté droit", "d": 45, "t": "Allongé·e sur le dos, levez une jambe et tenez-la derrière la cuisse, ou avec une serviette autour du pied. Genou un peu plié si besoin. Aucune douleur."}, {"n": "L'arrière des cuisses · côté gauche", "d": 45, "t": "Et maintenant de l'autre côté, avec la même douceur."}, {"n": "Le papillon allongé", "d": 60, "t": "Sur le dos, plantes des pieds collées, laissez les genoux s'ouvrir vers le sol. Un coussin sous chaque genou si ça tire trop. Mains sur le ventre."}, {"n": "Torsion allongée · côté droit", "d": 45, "t": "Genoux pliés, laissez-les tomber d'un côté, bras en croix. Le regard part de l'autre côté. À chaque expiration, relâchez un peu plus."}, {"n": "Torsion allongée · côté gauche", "d": 45, "t": "Et maintenant de l'autre côté, avec la même douceur."}, {"n": "Nuque et mâchoire", "d": 40, "t": "Toujours allongé·e, roulez doucement la tête de droite à gauche. Entrouvrez la bouche, langue détendue : laissez partir les tensions du visage."}, {"n": "Les jambes contre le mur", "d": 90, "t": "Fesses près du mur, jambes posées à la verticale contre lui, bras ouverts. Fermez les yeux. Si vous n'avez pas de mur, posez les mollets sur le lit."}, {"n": "Le souffle du soir", "d": 40, "t": "Inspirez par le nez en 4 temps, expirez par la bouche en 6 à 8 temps, comme un long soupir. L'expiration longue envoie au corps le signal qu'il peut se reposer."}], "min": 9}};
+let ET=null;
+function etTick(){
+  if(!ET||ET.pause) return; ET.left--; if(ET.left<=0){ etStep(ET.i+1); return; } etPaint();
+}
+function etPaint(){
+  const R=ETR[ET.k], st=R.steps[ET.i], tot=R.steps.reduce((a,x)=>a+x.d,0);
+  const done=R.steps.slice(0,ET.i).reduce((a,x)=>a+x.d,0)+(st.d-ET.left);
+  $("et-sec").textContent=ET.left; $("et-ring").style.setProperty("--p",(1-ET.left/st.d).toFixed(3));
+  $("et-bar").style.width=Math.round(done/tot*100)+"%";
+}
+function etBeep(){ try{ const ac=window.__etAC||(window.__etAC=new (window.AudioContext||window.webkitAudioContext)()); const o=ac.createOscillator(), g=ac.createGain(); o.type="sine"; o.frequency.value=660; g.gain.setValueAtTime(0.0001,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.18,ac.currentTime+0.02); g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+1.2); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+1.3); }catch(e){} try{ navigator.vibrate&&navigator.vibrate(60); }catch(e){} }
+function etStep(i){
+  const R=ETR[ET.k]; if(i>=R.steps.length){ etEnd(true); return; }
+  ET.i=i; const st=R.steps[i]; ET.left=st.d; if(i>0) etBeep();
+  $("et-k").textContent=(R.ic+" "+R.n).toUpperCase()+" · "+(i+1)+"/"+R.steps.length;
+  $("et-n").textContent=st.n; $("et-t").textContent=st.t;
+  $("et-nx").textContent=R.steps[i+1]?"Ensuite : "+R.steps[i+1].n:"Dernière posture";
+  etPaint();
+}
+async function etStart(k){
+  if(ET) etEnd(false,true);
+  ET={k, i:0, left:0, pause:false, t0:Date.now()};
+  $("et-intro").hidden=true; $("et-run").hidden=false; $("et-pause").textContent="⏸ Pause";
+  show("s-etir"); window.scrollTo(0,0);
+  try{ if(navigator.wakeLock) ET.wl=await navigator.wakeLock.request("screen"); }catch(e){}
+  etStep(0); ET.timer=setInterval(etTick,1000);
+}
+function etEnd(done,silent){
+  if(!ET) return; clearInterval(ET.timer); try{ ET.wl&&ET.wl.release(); }catch(e){}
+  const el=(Date.now()-ET.t0)/1000, k=ET.k; ET=null;
+  if(done||el>60){ markAct(); S.etir=S.etir||{}; S.etir[dayKey()]=(S.etir[dayKey()]||0)+1; save(); }
+  if(silent) return;
+  if(done){ etBeep(); $("et-k").textContent="TERMINÉ"; $("et-sec").textContent="✓"; $("et-ring").style.setProperty("--p",1); $("et-bar").style.width="100%";
+    $("et-n").textContent = k==="matin" ? "Corps réveillé ❄" : "Le corps peut se poser 🌙";
+    $("et-t").textContent = k==="matin" ? "Buvez un grand verre d'eau et, si vous pouvez, allez chercher la lumière du jour." : "Gardez les lumières basses et posez le téléphone. Bonne nuit.";
+    $("et-nx").textContent="";
+    if(CH){ chDone(); return; }
+    setTimeout(()=>{ if(!ET){ $("et-run").hidden=true; $("et-intro").hidden=false; } },6000); return; }
+  $("et-run").hidden=true; $("et-intro").hidden=false;
+}
+(function(){
+  const v=document.getElementById("pl-corps"); if(!v) return;
+  const c=document.createElement("button"); c.type="button"; c.id="go-etir"; c.className="card brcard"; c.style.cssText="width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer";
+  c.innerHTML='<div class="ic"><svg viewBox="-30 -30 60 60" aria-hidden="true"><g fill="none" stroke="#2f5d7c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-17" r="5" fill="#dbe7f0"/><path d="M0-11V7M0-6L-15-21M0-6L15-21M0 7L-9 23M0 7L9 23"/></g></svg></div><div><div style="font-size:12px;font-weight:600;color:var(--pink);letter-spacing:.12em">伸 · NOUVEAU</div><h3 style="margin:2px 0 2px">Étirements</h3><span class="small">Réveil en douceur le matin, relâchement le soir</span></div>';
+  const intro=v.querySelector(".plintro"); if(intro) intro.after(c); else v.prepend(c);
+  c.addEventListener("click",()=>{ brPrev=document.querySelector(".screen.on")?.id||"s-choose"; if(!ET){ $("et-run").hidden=true; $("et-intro").hidden=false; } show("s-etir"); window.scrollTo(0,0); });
+})();
+document.querySelectorAll("#s-etir [data-et]").forEach(b=>b.addEventListener("click",()=>etStart(b.dataset.et)));
+$("et-pause").addEventListener("click",()=>{ if(!ET) return; ET.pause=!ET.pause; $("et-pause").textContent=ET.pause?"▶ Reprendre":"⏸ Pause"; });
+$("et-skip").addEventListener("click",()=>{ if(ET) etStep(ET.i+1); });
+$("et-end").addEventListener("click",()=>{ if(ET) etEnd(false); else { $("et-run").hidden=true; $("et-intro").hidden=false; } });
+$("et-back").addEventListener("click",()=>{ if(ET){ etEnd(false); return; } if(!$("et-run").hidden){ $("et-run").hidden=true; $("et-intro").hidden=false; return; } show(brPrev||"s-choose"); });
+// ---------- sections du pilier visage ----------
+(function(){
+  const v=document.getElementById("pl-visage"); if(!v) return;
+  const mk=(kj,t,p)=>{ const h=document.createElement("h3"); h.className="plsec"; h.innerHTML='<span>'+kj+'</span><b>'+t+'</b>'; const f=document.createDocumentFragment(); f.append(h); if(p){ const q=document.createElement("p"); q.className="plsecp"; q.textContent=p; f.append(q); } return f; };
+  const place=()=>{
+    if(v.querySelector(".plsec")) return true;
+    const paths=document.getElementById("paths"), lex=document.getElementById("go-lex"), food=document.getElementById("go-food");
+    if(!paths) return false;
+    const cy=document.getElementById("cy-card");
+    (cy||paths).before(mk("揉","Automassage","Les rituels japonais, en parcours de 21 jours. Le cœur de votre glow up."));
+    if(lex||food){ const first=lex||food; first.before(mk("知","Comprendre et nourrir son visage","Ce que votre visage exprime, et ce qui le nourrit de l'intérieur.")); if(lex&&food) lex.after(food); }
+    const intro=v.querySelector(".plintro"); if(intro) intro.hidden=true;
+    return true;
+  };
+  if(!place()) setTimeout(place,0);
+  setTimeout(()=>{ const lex=document.getElementById("go-lex"), food=document.getElementById("go-food"), h=[...v.querySelectorAll(".plsec")][1];
+    if(h){ const p=h.nextElementSibling&&h.nextElementSibling.classList.contains("plsecp")?h.nextElementSibling:h; if(lex) p.after(lex); if(lex&&food) lex.after(food); } },50);
+})();
 // ---------- enchaînements matin / soir ----------
 let CH=null, CW = new Date().getHours()<14 ? "matin" : "soir";
 function brDur(ex){ return ex.min ? ex.min*60 : ex.ph.reduce((a,p)=>a+p[1],0)*ex.cycles; }
@@ -3051,7 +3196,7 @@ function chCat(){
   return [
     ["Rituels du visage", P.map(p=>({k:"r:"+p.id, n:p.n, d:p.steps.reduce((a,x)=>a+G[x].d,0), lock:chLocked(p)}))],
     ["Dehors", [{k:"l:7",n:"Lumière du matin · beau temps",d:420},{k:"l:12",n:"Lumière du matin · nuageux",d:720},{k:"l:20",n:"Lumière du matin · temps gris",d:1200},{k:"p:3",n:"Pieds nus dehors · 3 min",d:180},{k:"p:5",n:"Pieds nus dehors · 5 min",d:300},{k:"p:10",n:"Pieds nus dehors · 10 min",d:600}]],
-    ["Bouger", [{k:"s:1",n:"Shaking · 1 min",d:90},{k:"s:2",n:"Shaking · 2 min",d:150},{k:"s:3",n:"Shaking · 3 min",d:210}]],
+    ["Bouger", [{k:"e:matin",n:"Étirements · réveil en douceur",d:310},{k:"e:soir",n:"Étirements · fin de journée",d:515},{k:"s:1",n:"Shaking · 1 min",d:90},{k:"s:2",n:"Shaking · 2 min",d:150},{k:"s:3",n:"Shaking · 3 min",d:210}]],
     ["Eau glacée", FEX.map(e=>({k:"f:"+e.id, n:e.n, d:brDur(e)}))],
     ["Respiration", BEX.map(e=>({k:"b:"+e.id, n:e.n, d:brDur(e)}))],
     ["Méditation", MED.map(m=>({k:"m:"+m.id, n:m.n, d:medDur(m)})).concat([{k:"w:5",n:"Écriture libre · 5 min",d:300},{k:"w:10",n:"Écriture libre · 10 min",d:600}].concat(WRG.map(g=>({k:"g:"+g.id,n:"Écriture guidée · "+g.n,d:g.qs.length*120}))).concat(WRA.map(g=>({k:"g:"+g.id,n:(g.aff?"Affirmations · ":"")+g.n,d:g.aff?g.qs.length*60:(g.qs.length>1?g.qs.length*120:600)}))))]
@@ -3088,6 +3233,7 @@ function chGo(i){
   else if(t==="w"){ wStart(+id); }
   else if(t==="l"){ lStart(+id); }
   else if(t==="s"){ shStart(+id); }
+  else if(t==="e"){ etStart(id); }
   else if(t==="p"){ gStart(+id); }
   else if(t==="g"){ wStartG(WRG.concat(WRA).find(x=>x.id===id)); }
 }
@@ -3098,6 +3244,7 @@ function chDone(){
   lab(); clearInterval(CH.cd); CH.cd=setInterval(()=>{ n--; if(n<=0){ clearInterval(CH.cd); if(nx){ chStop(); chGo(CH.i+1);} else lab(); } else lab(); },1000);
 }
 function chStop(){ // arrête proprement l'étape en cours
+  if(ET) etEnd(false,true);
   if(run){ clearInterval(run.timer); run=null; try{$("ritmus").pause();}catch(e){} }
   if(BR){ BR.run=false; cancelAnimationFrame(BR.raf); }
   if(SH){ cancelAnimationFrame(SH.raf); window.removeEventListener("devicemotion",shMotion); try{navigator.vibrate&&navigator.vibrate(0)}catch(e){} if(SH.n){ try{SH.n.src.stop()}catch(e){} } SH=null; }
