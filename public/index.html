@@ -1697,7 +1697,9 @@ const fmt = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 
 const pcard = p=>`<button class="path" type="button" data-id="${p.id}"><img src="${IMG[p.img]}" alt=""><div><b>${p.n}${p.addon&&!(S.addons||{})[p.id]?`<span class="badge">${p.price}</span>`:p.id==="complet"&&!S.pass?'<span class="badge">PASS</span>':""}</b><span>${p.s}</span></div></button>`;
 const renderPaths = () => { const base=P.filter(p=>!p.addon), add=P.filter(p=>p.addon);
-  $("paths").innerHTML = [...base.slice(1),base[0]].map(pcard).join("") + (add.length ? '<h3 class="modh">Modules en plus</h3>' + add.map(pcard).join("") : ""); };
+  const MAIN=["gonfle","lendemain","machoire","stress","ovale","jaw","teint","sommeil"], main=MAIN.map(id=>P.find(p=>p.id===id)).filter(Boolean), rest=["complet","langue","nuque","rasage","grandjour"].map(id=>P.find(p=>p.id===id)).filter(Boolean); base.forEach(p=>{ if(!MAIN.includes(p.id)&&!rest.includes(p)) rest.push(p); });
+  if(!main.length){ $("paths").innerHTML = [...base.slice(1),base[0]].map(pcard).join("") + (add.length ? '<h3 class="modh">Modules en plus</h3>' + add.map(pcard).join("") : ""); return; }
+  $("paths").innerHTML = main.map(pcard).join("") + '<h3 class="modh">Modules en plus</h3>' + rest.concat(add).map(pcard).join(""); };
 renderPaths();
 $("paths").addEventListener("click", e => { const b = e.target.closest(".path"); if(!b) return; const id=b.dataset.id; if(S.path!==id){ S.prog=S.prog||{}; if(S.path) S.prog[S.path]={done:S.done||[],mins:S.mins||0,last:S.last||null}; const pr=S.prog[id]||{done:[],mins:0,last:null}; S=Object.assign({},S,{path:id,done:pr.done,mins:pr.mins,last:pr.last}); } save(); home(); });
 $("change").addEventListener("click", () => show("s-choose"));
