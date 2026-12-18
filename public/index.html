@@ -883,13 +883,13 @@ if(!seen) window.openIntro();
     </div>
     <div class="card ba" id="ba">
       <h3>Mon avant / après</h3>
-      <p class="small" style="margin:4px 0 10px">Une photo au réveil, à la lumière du jour, toujours au même endroit. Vos photos restent sur votre téléphone.</p>
+      <p class="small" style="margin:4px 0 10px">Touchez un jour pour prendre une photo ou en choisir une dans votre galerie. Au réveil, à la lumière du jour, toujours au même endroit. Vos photos restent sur votre téléphone.</p><p class="small" id="ba-hint" style="margin:0 0 10px;font-weight:600"></p>
       <div class="shots" id="shots"></div>
       <div class="compare" id="compare" hidden>
         <div class="cmp" id="cmp"><img id="cmp-a" alt="Photo du début"><div class="cmp-b" id="cmp-bw"><img id="cmp-b" alt="Photo la plus récente"></div><span class="lab l" id="lab-a"></span><span class="lab r" id="lab-b"></span></div>
         <input type="range" id="cmp-r" min="0" max="100" value="50" aria-label="Glisser pour comparer">
       </div>
-      <input type="file" id="shot-in" accept="image/*" capture="user" hidden>
+      <input type="file" id="shot-in" accept="image/*" hidden>
     </div>
     <button type="button" class="btn alt" id="h-install" style="border:0;font-weight:500;font-size:14px;margin-bottom:10px">📲 Mettre Fuyuki sur mon écran d'accueil</button>
     <div class="card fb" id="fb-full">
@@ -1467,6 +1467,12 @@ if(!seen) window.openIntro();
       <div class="shbar" aria-hidden="true"><i id="rg-pbar"></i></div>
       <div class="row" style="margin-top:12px"><button class="btn alt" type="button" id="rg-pause">⏸ Pause</button><button class="btn" type="button" id="rg-end">Terminer</button></div>
     </div>
+  </section>
+  <section class="screen" id="s-ba">
+    <button class="backbtn" type="button" id="ba-back" aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
+    <div class="k" style="font-size:13px;font-weight:600;color:var(--pink);letter-spacing:.2em;margin-top:6px">写 · AVANT / APRÈS</div>
+    <h2 class="sub-h">Mes photos et ma vidéo</h2>
+    <div id="ba-slot"></div>
   </section>
   <section class="screen" id="s-medit">
     <button class="backbtn" type="button" data-back aria-label="Retour"><span aria-hidden="true">←</span> Retour</button>
@@ -3352,6 +3358,22 @@ $("rg-go").addEventListener("click",rgStart);
 $("rg-pause").addEventListener("click",()=>{ if(!RG) return; RG.pause=!RG.pause; $("rg-pause").textContent=RG.pause?"▶ Reprendre":"⏸ Pause"; });
 $("rg-end").addEventListener("click",()=>rgEnd(false));
 $("rg-back").addEventListener("click",()=>{ if(RG){ rgEnd(false); return; } show(brPrev||"s-choose"); });
+// ---------- écran avant / après + vidéo TikTok ----------
+function baHint(){ const n=PH_DAYS.filter(d=>PH[d]).length; const h=$("ba-hint"); if(h) h.textContent = n>=2 ? "🎬 Votre vidéo TikTok est prête à créer, juste en dessous." : "🎬 Ajoutez au moins 2 photos (jour 1 et un autre jour) pour créer votre vidéo TikTok."+(n?" Encore "+(2-n)+" photo.":""); }
+function openBA(){ brPrev=document.querySelector(".screen.on")?.id||"s-choose"; shots(); baHint(); show("s-ba"); window.scrollTo(0,0); }
+(function(){
+  const ba=$("ba"), slot=$("ba-slot"); if(!ba||!slot) return;
+  const link=document.createElement("button"); link.type="button"; link.className="btn alt"; link.id="ba-link"; link.style.marginBottom="10px";
+  link.textContent="📸 Mon avant / après et ma vidéo TikTok"; ba.before(link); slot.append(ba);
+  link.addEventListener("click",openBA);
+  const v=document.getElementById("pl-glow");
+  if(v){ const c=document.createElement("button"); c.type="button"; c.id="go-ba"; c.className="card brcard"; c.style.cssText="width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer";
+    c.innerHTML='<div class="ic"><svg viewBox="-30 -30 60 60" aria-hidden="true"><g fill="none" stroke="#2f5d7c" stroke-width="2.6" stroke-linejoin="round"><rect x="-22" y="-16" width="44" height="32" rx="7" fill="#eef3f7"/><circle cx="0" cy="0" r="9"/><path d="M-9-16l4-6h10l4 6"/></g></svg></div><div><div style="font-size:12px;font-weight:600;color:var(--pink);letter-spacing:.12em">写 · NOUVEAU</div><h3 style="margin:2px 0 2px">Mon avant / après</h3><span class="small">Vos photos jour 1, 7, 14 et 21, et votre vidéo prête pour TikTok</span></div>';
+    const intro=v.querySelector(".plintro"); if(intro) intro.after(c); else v.prepend(c);
+    c.addEventListener("click",openBA); }
+  $("ba-back").addEventListener("click",()=>show(brPrev&&brPrev!=="s-ba"?brPrev:"s-choose"));
+  $("shot-in").addEventListener("change",()=>setTimeout(baHint,400));
+})();
 // ---------- enchaînements matin / soir ----------
 let CH=null, CW = new Date().getHours()<14 ? "matin" : "soir";
 function brDur(ex){ return ex.min ? ex.min*60 : ex.ph.reduce((a,p)=>a+p[1],0)*ex.cycles; }
